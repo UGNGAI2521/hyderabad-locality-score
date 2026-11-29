@@ -1,6 +1,13 @@
 """Wrap src/page.html (written for the claude.ai artifact viewer, which adds its own <html>/<head>/<body>)
 into a standalone index.html for any static host such as GitHub Pages. Run after every edit to src/page.html."""
+import json, re
 page = open("src/page.html", encoding="utf-8").read()
+# Counts shown before the script runs (and to search engines and link previews) come from the data, so they cannot drift
+n = len(json.load(open("data/localities.json")))
+fixed = re.sub(r'(class="(?:num )?loc-n">)\d+<', rf"\g<1>{n}<", page)
+fixed = re.sub(r"<meta [^>]*>", lambda m: re.sub(r"\b\d+ (Hyderabad )?localities", rf"{n} \1localities", m[0]), fixed)
+if fixed != page:
+    open("src/page.html", "w", encoding="utf-8").write(page := fixed)
 split = page.index('<header class="top">')  # title, meta, links and styles go in <head>; the rest is the body
 head, body = page[:split], page[split:]
 reset = (":root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}"
