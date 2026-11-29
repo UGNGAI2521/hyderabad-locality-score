@@ -1,6 +1,15 @@
 <title>Hyderabad Locality Score</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Choose where to live or work in Hyderabad: 88 localities compared on schools, healthcare, metro access, green space and daily needs, scored from open data.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Locality Score">
+<meta property="og:title" content="Hyderabad Locality Score: compare 88 localities">
+<meta property="og:description" content="Schools, healthcare, daily needs, metro access and green space for 88 Hyderabad localities, from open data with every source cited. Set your own weights and your distance to work.">
+<meta property="og:url" content="https://ugngai2521.github.io/hyderabad-locality-score/">
+<meta property="og:image" content="https://ugngai2521.github.io/hyderabad-locality-score/media/hero-poster.jpg">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="The Durgam Cheruvu cable bridge lit up at night">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -395,6 +404,10 @@ footer li { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 620px) { .locs { grid-template-columns: 1fr; } }
 /* weights and live ranking */
 .wgrid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+.pickhint { position: absolute; top: 10px; left: 10px; max-width: calc(100% - 64px); z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; background: var(--ink); color: var(--surface); padding: 8px 8px 8px 14px; border-radius: 12px; font-size: 14px; box-shadow: var(--shadow); }
+.pickhint[hidden] { display: none; } .pickhint .btn { padding: 5px 12px; font-size: 13px; color: var(--ink); }
+#locmap.picking canvas { cursor: crosshair; }
+.workpin { background: var(--marigold); color: #1c1003; font: 700 11px/1 var(--body); padding: 5px 8px; border-radius: 8px; border: 2px solid #fff; box-shadow: var(--shadow); pointer-events: none; }
 .workpick { display: grid; gap: 2px; margin-bottom: 6px; }
 #work { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: 15px; margin-bottom: 12px; }
 .wbox2 { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 14px 16px; margin-top: 16px; }
@@ -564,7 +577,9 @@ footer li { min-width: 0; overflow-wrap: anywhere; }
         <div class="wbox2">
           <label class="workpick" for="work"><b>Where do you work or study?</b><span class="fine">Adds a distance-to-work slider that changes only your ranking. Straight-line distance, not travel time: there is no free traffic data.</span></label>
           <select id="work"></select>
+          <div class="acts" style="margin:-4px 0 12px"><button class="btn" type="button" data-pickwork>Pin my workplace on the map</button></div>
           <div id="wt"></div></div>
+        <div class="acts" style="margin-top:12px"><button class="btn" type="button" data-sharerank>Copy link to this ranking</button></div>
         <div class="loc-tools" style="margin:14px 0 0"><span class="fine">Quick presets, one measure counts three times:</span><div class="chips" id="pri-locs"></div></div>
       </div>
       <div class="rankcard"><div class="rc-h"><b>Live weighted ranking</b><span class="rc-pill">Top 10 · score out of 100</span></div><ol id="rank-bars"></ol></div>
@@ -580,6 +595,7 @@ footer li { min-width: 0; overflow-wrap: anywhere; }
         <div class="chips" id="tags" role="group" aria-label="Filter localities"></div></div>
       <div class="loc-tools"><span class="fine">Zone:</span><div class="chips" id="zones"></div><span class="fine num" id="zone-n" aria-live="polite"></span></div>
       <div class="locmap"><div id="locmap" role="region" aria-label="Map of localities with their early scores"></div>
+        <div class="pickhint" id="pickhint" role="status" hidden>Tap the map where you work <button class="btn" type="button" data-pickcancel>Cancel</button></div>
         <div class="legend" aria-hidden="true"><span>Early score:</span><span><i class="b1"></i>top third</span><span><i class="b2"></i>middle third</span><span><i></i>bottom third</span></div></div>
       <p class="fine" style="margin:-8px 0 16px">Each pin shows the locality's early score, from 5 of 21 measures.</p>
       <div class="locs" id="locs"></div>
@@ -613,7 +629,7 @@ footer li { min-width: 0; overflow-wrap: anywhere; }
         <li><b>Counts</b> use a log scale against the locality with the most, so one very large count doesn't flatten the rest. The best locality gets 100.</li>
         <li><b>Metro access</b> gets 100 within 500 m of a station, falling in a straight line to 0 at 5 km or more.</li>
         <li><b>Green space</b> is the average of its two parts: green cover scaled against the greenest locality (which gets 100), and the nearest park, which gets 100 within 250 m, falling in a straight line to 0 at 2 km or more.</li>
-        <li><b>Distance to work</b> appears only if you choose where you work or study: 100 within 2 km, falling in a straight line to 0 at 20 km. It is straight-line distance, not travel time, and it changes only your own ranking, never the published scores.</li>
+        <li><b>Distance to work</b> appears only if you choose where you work or study, as a locality or a pin you drop on the map: 100 within 2 km, falling in a straight line to 0 at 20 km. It is straight-line distance, not travel time, and it changes only your own ranking, never the published scores.</li>
         <li><b>The score</b> is the average of the five. By default every measure weighs the same. Choosing a quick preset counts that measure three times, and the sliders under "Customise what matters most" let you choose any mix. The default weights are <b>provisional, awaiting the owner's approval</b>.</li>
       </ul>
       <p>Scores are relative: each locality is compared with the others on this site, so adding a locality can change everyone's numbers. Metro distance moves the ranking a lot. Localities far from an operating station, such as Kokapet and Financial District, score low mainly for that reason. Planned lines aren't counted because Metro Phase 2 isn't approved yet.</p>
@@ -810,16 +826,35 @@ const PRI = new Set();
 // the visitor's weights, 0 to 100 per measure; equal by default. A chip sets 60 against 20; the sliders set any mix.
 const WT = Object.fromEntries([...Object.keys(FACTORS), "commute"].map(k => [k, 20]));
 // optional "where do you work or study": a sixth, personal slider; straight-line distance, 100 within 2 km, 0 from 20 km
-let WORK = "";
+let WORK = null;  // { name, lat, lon, pin? }: a locality, or a point the visitor tapped on the map
 const WORK_HUBS = ["HITEC City", "Financial District", "Gachibowli", "Madhapur", "Kondapur", "Nanakramguda", "Kokapet", "Raidurg", "Secunderabad", "Ameerpet", "Begumpet", "Banjara Hills", "Uppal", "Shamshabad"];
 const keysNow = () => [...Object.keys(FACTORS), ...(WORK ? ["commute"] : [])];
 const EQUAL = () => keysNow().every(k => WT[k] === 20);
 const kmTo = (a, b) => { const p = Math.PI / 180, x = Math.sin((b.lat - a.lat) * p / 2) ** 2 + Math.cos(a.lat * p) * Math.cos(b.lat * p) * Math.sin((b.lon - a.lon) * p / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
-function setWork(name) {
-  WORK = locs[name] ? name : "";
-  try { store.set("work", WORK); } catch {}
-  for (const r of Object.values(locs)) { const d = WORK ? kmTo(r, locs[WORK]) : 0; r.commute = { km: d, part: Math.round(100 * Math.min(1, Math.max(0, (20 - d) / 18))) }; }
+const inCity = (lat, lon) => lat > 16.9 && lat < 18 && lon > 77.9 && lon < 79.1;
+function setWork(w, save = true) {  // w: a locality name, { lat, lon, pin: true }, or nothing
+  WORK = typeof w === "string" && locs[w] ? { name: w, lat: locs[w].lat, lon: locs[w].lon }
+    : w && w.pin && inCity(+w.lat, +w.lon) ? { name: "your pinned workplace", lat: +w.lat, lon: +w.lon, pin: true } : null;
+  if (save) try { store.set("work", WORK ? (WORK.pin ? { lat: WORK.lat, lon: WORK.lon, pin: true } : WORK.name) : ""); } catch {}
+  for (const r of Object.values(locs)) { const d = WORK ? kmTo(r, WORK) : 0; r.commute = { km: d, part: Math.round(100 * Math.min(1, Math.max(0, (20 - d) / 18))) }; }
+  drawWorkMarker();
 }
+function workChanged() { weightsChanged(); drawZones(); drawWorkSelect(); }
+function drawWorkSelect() {
+  $("work").innerHTML = `<option value="">No preference</option>${WORK?.pin ? '<option value="__pin">Your pin on the map</option>' : ""}<optgroup label="Popular work areas">${WORK_HUBS.filter(n => locs[n]).map(n => `<option>${esc(n)}</option>`).join("")}</optgroup><optgroup label="All localities">${Object.keys(locs).sort().map(n => `<option>${esc(n)}</option>`).join("")}</optgroup>`;
+  $("work").value = WORK ? (WORK.pin ? "__pin" : WORK.name) : "";
+}
+let workMarker = null, PICKING = false;
+function drawWorkMarker() {
+  workMarker?.remove(); workMarker = null;
+  if (WORK && locMap) workMarker = new maplibregl.Marker({ element: Object.assign(document.createElement("div"), { className: "workpin", textContent: "Work" }) }).setLngLat([WORK.lon, WORK.lat]).addTo(locMap);
+}
+function startPick() {
+  if (!locMap) return toast("The map is still loading");
+  PICKING = true; $("pickhint").hidden = false; $("locmap").classList.add("picking");
+  $("locmap").parentElement.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+}
+function stopPick() { PICKING = false; $("pickhint").hidden = true; $("locmap").classList.remove("picking"); }
 const partOf = (r, k) => k === "commute" ? r.commute.part : r.parts[k];
 function rank() {
   const keys = keysNow(), all0 = keys.every(k => WT[k] === 0), w = k => all0 ? 1 : WT[k], total = keys.reduce((t, k) => t + w(k), 0), rows = Object.values(locs);
@@ -828,7 +863,7 @@ function rank() {
 }
 const pct = k => { const ks = keysNow(), t = ks.reduce((a, j) => a + WT[j], 0); return t ? Math.round(100 * WT[k] / t) : Math.round(100 / ks.length); };
 function drawWeights() {
-  const rows = [...Object.entries(FACTORS), ...(WORK ? [["commute", { label: `Distance to ${esc(WORK)}` }]] : [])];
+  const rows = [...Object.entries(FACTORS), ...(WORK ? [["commute", { label: `Distance to ${esc(WORK.name)}` }]] : [])];
   $("wt").innerHTML = rows.map(([k, f]) => `<div class="wrow"><label for="w-${k}">${f.label}</label>
     <input id="w-${k}" type="range" min="0" max="100" step="5" value="${WT[k]}" data-w="${k}" aria-describedby="w-${k}-v"><output id="w-${k}-v" class="num">${pct(k)}%</output></div>`).join("")
     + `<div class="wfoot"><span class="fine">Shares are normalised to 100%. ${EQUAL() ? "Equal weights (the default)." : "Your own mix."}</span><button class="btn" type="button" data-wreset ${EQUAL() ? "disabled" : ""}>Reset to equal</button></div>`;
@@ -850,7 +885,7 @@ const ZONES = ["All", "West", "Central", "North", "East", "South"];
 function drawZones() {
   $("zones").innerHTML = ZONES.map(z => `<button class="chip" type="button" data-zone="${z}" aria-pressed="${z === ZONE}">${z === "All" ? "All zones" : z}</button>`).join("");
   const n = Object.values(locs).filter(visible).length, all = Object.keys(locs).length;
-  $("zone-n").textContent = (n === all ? `${n} localities` : `${n} of ${all} localities`) + (WORK ? ` · ranked with distance to ${WORK}` : "");
+  $("zone-n").textContent = (n === all ? `${n} localities` : `${n} of ${all} localities`) + (WORK ? ` · ranked with distance to ${WORK.name}` : "");
 }
 function initLocMap() {
   if (locMap || !window.maplibregl) return;
@@ -859,12 +894,16 @@ function initLocMap() {
   locMap = new maplibregl.Map({ container: "locmap", style: mapStyle(), bounds: zoneBounds("West"), fitBoundsOptions: { padding: MAP_PAD }, attributionControl: { compact: true }, cooperativeGestures: true });
   locMap.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
   for (const r of rows) {
-    r.pin = Object.assign(document.createElement("button"), { type: "button", className: "pin lpin num", onclick: () => openLocality(r.name) });
+    r.pin = Object.assign(document.createElement("button"), { type: "button", className: "pin lpin num", onclick: () => PICKING ? (stopPick(), setWork(r.name), workChanged(), toast(`Workplace set to ${r.name}`)) : openLocality(r.name) });
     new maplibregl.Marker({ element: r.pin }).setLngLat([r.lon, r.lat]).addTo(locMap);
   }
   // names would overlap at the city-wide zoom, so they appear once the visitor zooms in
   locMap.on("zoom", () => $("locmap").parentElement.classList.toggle("near", locMap.getZoom() >= 13));
-  drawPins();
+  locMap.on("click", e => {
+    if (!PICKING || e.originalEvent?.target?.closest?.(".lpin")) return;
+    stopPick(); setWork({ lat: e.lngLat.lat, lon: e.lngLat.lng, pin: true }); workChanged(); toast("Workplace pinned");
+  });
+  drawWorkMarker(); drawPins();
 }
 const zoneBounds = z => Object.values(locs).filter(r => z === "All" || r.zone === z).reduce((b, r) => b.extend([r.lon, r.lat]), new maplibregl.LngLatBounds());
 let SEL = null;
@@ -997,7 +1036,7 @@ function openLayer(el) {
 }
 function closeLayers() {
   if (SEL) { SEL = null; drawPins(); }
-  if (/^#(loc|compare)=/.test(location.hash)) setHash("");
+  if (/(^#|&)(loc|compare)=/.test(location.hash)) setHash(hashWith());
   for (const el of [$("drawer"), $("modal"), $("scrim")]) el.classList.remove("on");
   setTimeout(() => { $("drawer").hidden = true; $("modal").hidden = true; $("scrim").hidden = true; }, 260);
   document.body.style.overflow = "";
@@ -1009,7 +1048,7 @@ function scorePanel(L) {
       <h3>${esc(L.name)} early score</h3><span class="price num" style="color:var(--lake)">${L.score}<small> / 100</small></span></div>
     ${radar(L)}
     <div class="bars">${Object.entries(FACTORS).map(([k, f]) => `<div class="barrow"><span>${f.label}</span><span class="track"><i style="width:${L.parts[k]}%"></i></span><span class="num">${f.show(L.vals[k])}</span></div>`).join("")}</div>
-    <p class="fine">Around the locality centre (<span class="mono">${L.lat.toFixed(4)}° N, ${L.lon.toFixed(4)}° E</span>): ${L.counts.schools} schools and preschools within 1 km; ${L.counts.healthcare} hospitals and clinics within 2 km; ${L.counts.daily} groceries, pharmacies, banks and ATMs within 1 km. Nearest metro: ${esc(L.metro.name)}, ${L.metro.km} km. Nearest MMTS station: ${esc(L.rail.name)}, ${L.rail.km} km. Green cover is the share of land under trees, shrubs, grass or wetland; ${Math.round(L.built_pct)}% is built up. Nearest mapped park: ${esc(L.park.name || "an unnamed park")}, ${L.park.km.toFixed(1)} km. Rank ${L.rank} of ${Object.keys(locs).length}${WORK ? `, counting distance to ${esc(WORK)}: ${L.commute.km.toFixed(1)} km in a straight line, not travel time` : ""}.</p>
+    <p class="fine">Around the locality centre (<span class="mono">${L.lat.toFixed(4)}° N, ${L.lon.toFixed(4)}° E</span>): ${L.counts.schools} schools and preschools within 1 km; ${L.counts.healthcare} hospitals and clinics within 2 km; ${L.counts.daily} groceries, pharmacies, banks and ATMs within 1 km. Nearest metro: ${esc(L.metro.name)}, ${L.metro.km} km. Nearest MMTS station: ${esc(L.rail.name)}, ${L.rail.km} km. Green cover is the share of land under trees, shrubs, grass or wetland; ${Math.round(L.built_pct)}% is built up. Nearest mapped park: ${esc(L.park.name || "an unnamed park")}, ${L.park.km.toFixed(1)} km. Rank ${L.rank} of ${Object.keys(locs).length}${WORK ? `, counting distance to ${esc(WORK.name)}: ${L.commute.km.toFixed(1)} km in a straight line, not travel time` : ""}.</p>
     <p class="fine">This is an early score from ${PARTIAL}. It uses circles around a centre point we picked (1 km for schools and daily needs, 2 km for clinics and green cover), not an official ward boundary: official boundaries for the new 300 wards aren't published yet. Counts show how many schools and clinics are mapped in open data, not how good they are, and outer areas are mapped less fully.</p>
     ${L.parts.transport < 30 ? `<p class="fine"><b>Read with care:</b> this score is held down mainly by the distance to the nearest operating metro station (${L.metro.km.toFixed(1)} km). Metro Phase 2 isn't approved yet, and future infrastructure is not yet scored.</p>` : ""}
     <p class="fine">${SOURCES} Places listed with low confidence are left out. <a href="#method" data-close>How the score works</a>.</p>
@@ -1054,6 +1093,14 @@ function stepGallery(d) {
 /* ---------- compare and shareable links ---------- */
 const CMP = [];
 // the address bar names what is open (#loc=Kondapur, #compare=A,B), so it can be shared; the claude.ai preview may refuse, which is fine
+// the visitor's weights and workplace ride along in shared links: #loc=Kondapur&w=20.60.20.20.20&work=HITEC%20City
+function stateParts() {
+  const q = [];
+  if (!EQUAL()) q.push("w=" + keysNow().map(k => WT[k]).join("."));
+  if (WORK) q.push("work=" + encodeURIComponent(WORK.pin ? `${WORK.lat.toFixed(5)},${WORK.lon.toFixed(5)}` : WORK.name));
+  return q;
+}
+const hashWith = (...parts) => { const q = [...parts, ...stateParts()]; return q.length ? "#" + q.join("&") : ""; };
 function setHash(h) { try { history.replaceState(null, "", h || location.pathname + location.search); } catch {} }
 function toggleCompare(name) {
   const i = CMP.indexOf(name);
@@ -1071,7 +1118,7 @@ function openCompare() {
   const rows = CMP.map(n => locs[n]), best = (f, hi = true) => { const v = rows.map(f); return hi ? Math.max(...v) : Math.min(...v); };
   const cell = (L, f, show, hi = true) => `<td${rows.length > 1 && f(L) === best(f, hi) ? ' class="best"' : ""}>${show(L)}</td>`;
   const line = (label, f, show, hi) => `<tr><th scope="row">${label}</th>${rows.map(L => cell(L, f, show, hi)).join("")}</tr>`;
-  SEL = null; drawPins(); setHash("#compare=" + CMP.map(encodeURIComponent).join(","));
+  SEL = null; drawPins(); setHash(hashWith("compare=" + CMP.map(encodeURIComponent).join(",")));
   $("drawer").innerHTML = `<div class="bar"><b>Compare ${rows.length} localities</b>${closeBtn}</div>
     <div class="dbody"><div class="cmp-wrap"><table class="cmp">
       <thead><tr><th scope="col"><span class="sr">Measure</span></th>${rows.map(L => `<th scope="col"><button class="linkish" type="button" data-loc="${esc(L.name)}">${esc(L.name)}</button><small>${L.zone} zone</small></th>`).join("")}</tr></thead>
@@ -1079,7 +1126,7 @@ function openCompare() {
         ${line("Rank", L => -L.rank, L => `${L.rank} of ${Object.keys(locs).length}`)}
         ${Object.entries(FACTORS).map(([k, f]) => line(f.label, L => L.parts[k], L => `<span class="num">${f.show(L.vals[k])}</span><span class="track"><i style="width:${L.parts[k]}%"></i></span>`)).join("")}
         ${line("Nearest metro", L => -L.metro.km, L => `${esc(L.metro.name)}, ${L.metro.km.toFixed(1)} km`)}
-        ${WORK ? line(`Distance to ${esc(WORK)}`, L => -L.commute.km, L => `${L.commute.km.toFixed(1)} km`) : ""}</tbody></table></div>
+        ${WORK ? line(`Distance to ${esc(WORK.name)}`, L => -L.commute.km, L => `${L.commute.km.toFixed(1)} km`) : ""}</tbody></table></div>
       <p class="fine">The best value in each row is highlighted. Schools and daily needs are counted within 1 km of each centre, clinics within 2 km; counts show how many places are mapped, not how good they are. This is an early score from ${PARTIAL}. <a href="#method" data-close>How the score works</a>.</p>
       <p class="fine">${SOURCES}</p>
       <div class="acts"><button class="btn" type="button" data-share>Copy link to this comparison</button></div></div>`;
@@ -1090,17 +1137,24 @@ function shareLink() {
   (navigator.clipboard?.writeText(url) ?? Promise.reject()).then(() => toast("Link copied"), () => toast("Copy the link from the address bar"));
 }
 function routeFromHash() {
-  const h = decodeURIComponent(location.hash.slice(1));
-  if (h.startsWith("loc=") && locs[h.slice(4)]) return openLocality(h.slice(4));
-  if (h.startsWith("compare=")) {
-    CMP.length = 0; h.slice(8).split(",").filter(n => locs[n]).slice(0, 3).forEach(n => CMP.push(n)); drawTray();
+  const q = new URLSearchParams(location.hash.slice(1));
+  if (q.has("work")) { const v = q.get("work"), m = v.match(/^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/); setWork(m ? { lat: +m[1], lon: +m[2], pin: true } : v, false); }
+  if (q.has("w")) {  // only whole numbers 0-100, one per slider, or the link's weights are ignored
+    const v = q.get("w").split(".").map(Number), ks = keysNow();
+    if (v.length === ks.length && v.every(x => Number.isInteger(x) && x >= 0 && x <= 100)) { PRI.clear(); ks.forEach((k, i) => WT[k] = v[i]); }
+  }
+  if (q.has("work") || q.has("w")) workChanged();
+  const loc = q.get("loc"), cmp = q.get("compare");
+  if (loc && locs[loc]) return openLocality(loc);
+  if (cmp) {
+    CMP.length = 0; cmp.split(",").filter(n => locs[n]).slice(0, 3).forEach(n => CMP.push(n)); drawTray();
     if (CMP.length >= 2) openCompare(); else if (CMP.length) openLocality(CMP[0]);
   }
 }
 
 function openLocality(name) {
   const L = locs[name], n = listings.filter(l => l.locality === name).length, key = locImg(name);
-  SEL = name; drawPins(); setHash("#loc=" + encodeURIComponent(name));
+  SEL = name; drawPins(); setHash(hashWith("loc=" + encodeURIComponent(name)));
   $("drawer").innerHTML = `<div class="bar"><b>${esc(name)}</b>${closeBtn}</div>
     ${img(key) ? `<div class="gallery">${imgTag(key, CREDITS[key].caption || name)}</div>` : ""}
     <div class="dbody">${scorePanel(L)}${notesFor(name)}
@@ -1284,7 +1338,7 @@ function drawTop() {
     card.dataset.loc = L.name; $("top-ph").innerHTML = imgTag(key, CREDITS[key]?.caption || L.name);
     $("top-credit").innerHTML = creditLine(key);
   }
-  $("top-name").textContent = L.name; $("top-sub").textContent = WORK ? `${L.zone} zone · ${L.commute.km.toFixed(1)} km to ${WORK}` : `${L.zone} zone · nearest metro ${L.metro.km.toFixed(1)} km`; $("top-score").textContent = L.score;
+  $("top-name").textContent = L.name; $("top-sub").textContent = WORK ? `${L.zone} zone · ${L.commute.km.toFixed(1)} km to ${WORK.name}` : `${L.zone} zone · nearest metro ${L.metro.km.toFixed(1)} km`; $("top-score").textContent = L.score;
 }
 function radar(L) {
   const keys = Object.keys(FACTORS), n = keys.length, c = 110, R = 80, f = x => x.toFixed(1);
@@ -1350,7 +1404,7 @@ function drawCounts() {
   $("locs").innerHTML = list.slice(0, SHOW).map(L => { const key = locImg(L.name), n = listings.filter(l => l.locality === L.name).length;
     return `<button class="loc" type="button" data-loc="${esc(L.name)}"><span class="ph"><span class="init">${esc(L.name.slice(0, 2))}</span>${imgTag(key, "", true, true)}</span>
       <span class="body"><span class="row"><span><span class="eyebrow">${esc(L.zone)} zone</span><b>${esc(L.name)}</b></span><span class="sbadge ${L.score >= 80 ? "t1" : L.score >= 60 ? "t2" : "t3"}"><b class="num">${L.score}</b><i>Score</i></span></span>
-        <small class="lead">${WORK ? `${L.commute.km.toFixed(1)} km to ${esc(WORK)} · ` : ""}Nearest metro: ${esc(L.metro.name)}, ${L.metro.km.toFixed(1)} km${LISTINGS ? ` · ${n} ${n === 1 ? "listing" : "listings"}` : ""}</small>
+        <small class="lead">${WORK ? `${L.commute.km.toFixed(1)} km to ${esc(WORK.name)} · ` : ""}Nearest metro: ${esc(L.metro.name)}, ${L.metro.km.toFixed(1)} km${LISTINGS ? ` · ${n} ${n === 1 ? "listing" : "listings"}` : ""}</small>
         <span class="stats">${Object.entries(FACTORS).map(([k, f]) => `<span>${f.label} <b class="num">${L.parts[k]}</b></span>`).join("")}</span>
         <span class="foot"><span class="tags">${tagsOf(L).slice(0, 2).map(t => `<em>${t}</em>`).join("")}</span><span class="more">Breakdown →</span></span></span></button>`; }).join("");
   $("empty-dir").hidden = list.length > 0;
@@ -1425,6 +1479,9 @@ document.addEventListener("click", e => {
   if (d.uncmp) return toggleCompare(d.uncmp);
   if (t.hasAttribute("data-cmpopen")) return openCompare();
   if (t.hasAttribute("data-share")) return shareLink();
+  if (t.hasAttribute("data-sharerank")) { setHash(hashWith()); return shareLink(); }
+  if (t.hasAttribute("data-pickwork")) return startPick();
+  if (t.hasAttribute("data-pickcancel")) return stopPick();
   if (d.cat) { const c = CATS.find(c => c.key === d.cat); resetFilters(true); S.types = new Set(c.types); render(); return goExplore(); }
   if (d.quick) { e.preventDefault(); setTab(d.quick); return runSearch(d.quick); }
   if (d.preset) {
@@ -1437,7 +1494,7 @@ document.addEventListener("click", e => {
   }
 });
 $("scrim").onclick = closeLayers;
-addEventListener("keydown", e => { if (e.key === "Escape" && !$("scrim").hidden) closeLayers(); });
+addEventListener("keydown", e => { if (e.key !== "Escape") return; if (PICKING) stopPick(); else if (!$("scrim").hidden) closeLayers(); });
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => setTab(b.dataset.tab));
 $("q").oninput = e => { Q = e.target.value.trim().toLowerCase(); refreshDirectory(); };
 $("wl").onsubmit = joinWaitlist;
@@ -1493,8 +1550,7 @@ Promise.all([fetch("data/localities.json").then(r => r.json()), fetch("data/list
   if (list.length) $("credits").innerHTML = list.map(([, c]) => `<li>${esc(c.file.replace(/^File:/, "").replace(/\.\w+$/, ""))}: ${esc(c.author || "Unknown")}, <a href="${esc(c.page)}" target="_blank" rel="noopener">${esc(c.license)}</a></li>`).join("");
   const ctaKey = ["amenity-park", "loc-gachibowli", "loc-raidurg"].find(k => HAVE.has(k));
   if (ctaKey) $("cta-media").innerHTML = imgTag(ctaKey, "", false, true);
-  drawHow(LISTINGS ? "seek" : "choose"); $("work").innerHTML = `<option value="">No preference</option><optgroup label="Popular work areas">${WORK_HUBS.filter(n => locs[n]).map(n => `<option>${esc(n)}</option>`).join("")}</optgroup><optgroup label="All localities">${names.map(n => `<option>${esc(n)}</option>`).join("")}</optgroup>`;
-  $("work").value = WORK; $("work").onchange = e => { setWork(e.target.value); weightsChanged(); drawZones(); };
+  drawHow(LISTINGS ? "seek" : "choose"); drawWorkSelect(); $("work").onchange = e => { if (e.target.value !== "__pin") { setWork(e.target.value); workChanged(); } };
   drawPri(); drawWeights(); drawTags(); drawZones();
   $("wl-loc").innerHTML = ["Not sure yet", ...names].map(n => `<option>${esc(n)}</option>`).join("");
   document.querySelectorAll(".loc-n").forEach(e => e.textContent = Object.keys(locs).length);

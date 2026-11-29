@@ -48,7 +48,7 @@ def shell(title, desc, canonical, body, depth, image=None, jsonld=None):
     meta = [f'<meta name="description" content="{esc(desc)}">', f'<link rel="canonical" href="{canonical}">',
             f'<meta property="og:title" content="{esc(title)}">', f'<meta property="og:description" content="{esc(desc)}">',
             f'<meta property="og:type" content="website">', f'<meta property="og:url" content="{canonical}">']
-    if image: meta.append(f'<meta property="og:image" content="{image}">')
+    meta += [f'<meta property="og:site_name" content="Locality Score">', f'<meta property="og:image" content="{image or SITE + "media/hero-poster.jpg"}">', '<meta name="twitter:card" content="summary_large_image">']
     if jsonld: meta.append(f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>')
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

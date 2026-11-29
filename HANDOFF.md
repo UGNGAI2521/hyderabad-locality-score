@@ -24,6 +24,8 @@ Green space (22 Nov): the green measure is now half green cover, half the neares
 
 Distance to work (22 Nov): "Where do you work or study?" in the weights section adds a sixth, personal slider (straight-line distance to the chosen locality; 100 within 2 km, 0 from 20 km). It is remembered in the visitor's browser, changes only their ranking, and never the published scores or locality pages.
 
+Sharing (29 Nov): WhatsApp and social preview tags on the main page and every locality page (image: `media/hero-poster.jpg`, or the locality photo). Shared links carry weights and workplace: `#loc=Kondapur&w=80.20.20.20.20.20&work=HITEC%20City` (or `work=lat,lon` for a pin); a receiver sees the same ranking without their own saved choice being overwritten. "Pin my workplace on the map" lets a visitor tap any point (or a locality pin) as their workplace.
+
 Next, in order: analytics and a custom domain (need the owner's accounts), move scoring into `build_scores.py`, one static page per locality, then new measures (bus stops, parks).
 
 ## The idea
