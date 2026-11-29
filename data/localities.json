@@ -9,6 +9,10 @@
    "healthcare": 68,
    "daily": 42
   },
+  "bus": {
+   "stops": 12,
+   "trips": 1919
+  },
   "metro": {
    "name": "Raidurg",
    "km": 2.68
@@ -23,6 +27,10 @@
   },
   "green_pct": 53.3,
   "built_pct": 42.6,
+  "transport_parts": {
+   "metro": 52,
+   "bus": 77
+  },
   "green_parts": {
    "cover": 87,
    "park": 100
@@ -31,10 +39,10 @@
    "schools": 60,
    "healthcare": 73,
    "daily": 78,
-   "transport": 52,
+   "transport": 65,
    "green": 94
   },
-  "score": 71,
+  "score": 74,
   "rank": 39
  },
  {
@@ -46,6 +54,10 @@
    "schools": 31,
    "healthcare": 101,
    "daily": 95
+  },
+  "bus": {
+   "stops": 12,
+   "trips": 1792
   },
   "metro": {
    "name": "Durgam Cheruvu",
@@ -61,6 +73,10 @@
   },
   "green_pct": 25.0,
   "built_pct": 69.6,
+  "transport_parts": {
+   "metro": 100,
+   "bus": 76
+  },
   "green_parts": {
    "cover": 41,
    "park": 100
@@ -69,11 +85,11 @@
    "schools": 81,
    "healthcare": 80,
    "daily": 94,
-   "transport": 100,
+   "transport": 88,
    "green": 71
   },
-  "score": 85,
-  "rank": 12
+  "score": 83,
+  "rank": 13
  },
  {
   "name": "Kondapur",
@@ -84,6 +100,10 @@
    "schools": 20,
    "healthcare": 126,
    "daily": 53
+  },
+  "bus": {
+   "stops": 11,
+   "trips": 2225
   },
   "metro": {
    "name": "HITEC City",
@@ -99,6 +119,10 @@
   },
   "green_pct": 28.8,
   "built_pct": 63.7,
+  "transport_parts": {
+   "metro": 77,
+   "bus": 78
+  },
   "green_parts": {
    "cover": 47,
    "park": 92
@@ -107,11 +131,11 @@
    "schools": 71,
    "healthcare": 84,
    "daily": 82,
-   "transport": 77,
+   "transport": 78,
    "green": 70
   },
   "score": 77,
-  "rank": 29
+  "rank": 34
  },
  {
   "name": "HITEC City",
@@ -122,6 +146,10 @@
    "schools": 21,
    "healthcare": 106,
    "daily": 83
+  },
+  "bus": {
+   "stops": 14,
+   "trips": 2867
   },
   "metro": {
    "name": "HITEC City",
@@ -137,6 +165,10 @@
   },
   "green_pct": 18.7,
   "built_pct": 74.1,
+  "transport_parts": {
+   "metro": 100,
+   "bus": 81
+  },
   "green_parts": {
    "cover": 31,
    "park": 100
@@ -145,11 +177,11 @@
    "schools": 72,
    "healthcare": 81,
    "daily": 91,
-   "transport": 100,
+   "transport": 91,
    "green": 66
   },
-  "score": 82,
-  "rank": 16
+  "score": 80,
+  "rank": 21
  },
  {
   "name": "Financial District",
@@ -160,6 +192,10 @@
    "schools": 3,
    "healthcare": 17,
    "daily": 7
+  },
+  "bus": {
+   "stops": 6,
+   "trips": 1219
   },
   "metro": {
    "name": "Raidurg",
@@ -175,6 +211,10 @@
   },
   "green_pct": 53.0,
   "built_pct": 33.9,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 72
+  },
   "green_parts": {
    "cover": 87,
    "park": 64
@@ -183,10 +223,10 @@
    "schools": 32,
    "healthcare": 50,
    "daily": 43,
-   "transport": 0,
+   "transport": 36,
    "green": 76
   },
-  "score": 40,
+  "score": 47,
   "rank": 76
  },
  {
@@ -198,6 +238,10 @@
    "schools": 8,
    "healthcare": 45,
    "daily": 26
+  },
+  "bus": {
+   "stops": 11,
+   "trips": 1247
   },
   "metro": {
    "name": "Raidurg",
@@ -213,6 +257,10 @@
   },
   "green_pct": 51.5,
   "built_pct": 37.8,
+  "transport_parts": {
+   "metro": 6,
+   "bus": 72
+  },
   "green_parts": {
    "cover": 84,
    "park": 95
@@ -221,11 +269,11 @@
    "schools": 51,
    "healthcare": 66,
    "daily": 68,
-   "transport": 6,
+   "transport": 39,
    "green": 90
   },
-  "score": 56,
-  "rank": 62
+  "score": 63,
+  "rank": 61
  },
  {
   "name": "Manikonda",
@@ -236,6 +284,10 @@
    "schools": 52,
    "healthcare": 84,
    "daily": 61
+  },
+  "bus": {
+   "stops": 9,
+   "trips": 604
   },
   "metro": {
    "name": "Peddamma Gudi",
@@ -251,6 +303,10 @@
   },
   "green_pct": 27.8,
   "built_pct": 66.6,
+  "transport_parts": {
+   "metro": 19,
+   "bus": 65
+  },
   "green_parts": {
    "cover": 46,
    "park": 90
@@ -259,11 +315,11 @@
    "schools": 93,
    "healthcare": 77,
    "daily": 85,
-   "transport": 19,
+   "transport": 42,
    "green": 68
   },
-  "score": 68,
-  "rank": 46
+  "score": 73,
+  "rank": 41
  },
  {
   "name": "Narsingi",
@@ -274,6 +330,10 @@
    "schools": 17,
    "healthcare": 23,
    "daily": 22
+  },
+  "bus": {
+   "stops": 12,
+   "trips": 518
   },
   "metro": {
    "name": "Raidurg",
@@ -289,6 +349,10 @@
   },
   "green_pct": 31.9,
   "built_pct": 48.5,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 64
+  },
   "green_parts": {
    "cover": 52,
    "park": 65
@@ -297,11 +361,11 @@
    "schools": 67,
    "healthcare": 55,
    "daily": 65,
-   "transport": 0,
+   "transport": 32,
    "green": 59
   },
-  "score": 49,
-  "rank": 66
+  "score": 56,
+  "rank": 65
  },
  {
   "name": "Kokapet",
@@ -312,6 +376,10 @@
    "schools": 8,
    "healthcare": 7,
    "daily": 22
+  },
+  "bus": {
+   "stops": 5,
+   "trips": 313
   },
   "metro": {
    "name": "Raidurg",
@@ -327,6 +395,10 @@
   },
   "green_pct": 41.0,
   "built_pct": 36.7,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 58
+  },
   "green_parts": {
    "cover": 67,
    "park": 82
@@ -335,11 +407,11 @@
    "schools": 51,
    "healthcare": 36,
    "daily": 65,
-   "transport": 0,
+   "transport": 29,
    "green": 75
   },
-  "score": 45,
-  "rank": 71
+  "score": 51,
+  "rank": 74
  },
  {
   "name": "Raidurg",
@@ -350,6 +422,10 @@
    "schools": 19,
    "healthcare": 144,
    "daily": 27
+  },
+  "bus": {
+   "stops": 11,
+   "trips": 2240
   },
   "metro": {
    "name": "Peddamma Gudi",
@@ -365,6 +441,10 @@
   },
   "green_pct": 30.1,
   "built_pct": 64.0,
+  "transport_parts": {
+   "metro": 53,
+   "bus": 78
+  },
   "green_parts": {
    "cover": 49,
    "park": 100
@@ -373,11 +453,11 @@
    "schools": 70,
    "healthcare": 86,
    "daily": 69,
-   "transport": 53,
+   "transport": 66,
    "green": 75
   },
-  "score": 71,
-  "rank": 40
+  "score": 73,
+  "rank": 42
  },
  {
   "name": "Miyapur",
@@ -388,6 +468,10 @@
    "schools": 29,
    "healthcare": 83,
    "daily": 52
+  },
+  "bus": {
+   "stops": 11,
+   "trips": 5226
   },
   "metro": {
    "name": "Miyapur Metro",
@@ -403,6 +487,10 @@
   },
   "green_pct": 29.7,
   "built_pct": 61.9,
+  "transport_parts": {
+   "metro": 73,
+   "bus": 87
+  },
   "green_parts": {
    "cover": 49,
    "park": 100
@@ -411,11 +499,11 @@
    "schools": 79,
    "healthcare": 76,
    "daily": 82,
-   "transport": 73,
+   "transport": 80,
    "green": 75
   },
-  "score": 77,
-  "rank": 31
+  "score": 78,
+  "rank": 27
  },
  {
   "name": "Nallagandla",
@@ -426,6 +514,10 @@
    "schools": 38,
    "healthcare": 36,
    "daily": 31
+  },
+  "bus": {
+   "stops": 5,
+   "trips": 452
   },
   "metro": {
    "name": "Miyapur Metro",
@@ -441,6 +533,10 @@
   },
   "green_pct": 48.5,
   "built_pct": 38.4,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 62
+  },
   "green_parts": {
    "cover": 80,
    "park": 85
@@ -449,11 +545,11 @@
    "schools": 85,
    "healthcare": 62,
    "daily": 72,
-   "transport": 0,
+   "transport": 31,
    "green": 83
   },
-  "score": 60,
-  "rank": 58
+  "score": 67,
+  "rank": 56
  },
  {
   "name": "Chandanagar",
@@ -464,6 +560,10 @@
    "schools": 27,
    "healthcare": 90,
    "daily": 50
+  },
+  "bus": {
+   "stops": 11,
+   "trips": 6096
   },
   "metro": {
    "name": "Miyapur Metro",
@@ -479,6 +579,10 @@
   },
   "green_pct": 29.1,
   "built_pct": 60.5,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 89
+  },
   "green_parts": {
    "cover": 48,
    "park": 81
@@ -487,11 +591,11 @@
    "schools": 78,
    "healthcare": 78,
    "daily": 81,
-   "transport": 0,
+   "transport": 45,
    "green": 65
   },
-  "score": 60,
-  "rank": 57
+  "score": 69,
+  "rank": 51
  },
  {
   "name": "Kukatpally",
@@ -502,6 +606,10 @@
    "schools": 54,
    "healthcare": 206,
    "daily": 97
+  },
+  "bus": {
+   "stops": 13,
+   "trips": 5049
   },
   "metro": {
    "name": "KPHB Colony",
@@ -517,6 +625,10 @@
   },
   "green_pct": 23.5,
   "built_pct": 73.3,
+  "transport_parts": {
+   "metro": 100,
+   "bus": 87
+  },
   "green_parts": {
    "cover": 39,
    "park": 85
@@ -525,11 +637,11 @@
    "schools": 93,
    "healthcare": 92,
    "daily": 95,
-   "transport": 100,
+   "transport": 94,
    "green": 62
   },
-  "score": 88,
-  "rank": 7
+  "score": 87,
+  "rank": 8
  },
  {
   "name": "KPHB Colony",
@@ -540,6 +652,10 @@
    "schools": 37,
    "healthcare": 232,
    "daily": 116
+  },
+  "bus": {
+   "stops": 13,
+   "trips": 5578
   },
   "metro": {
    "name": "KPHB Colony",
@@ -555,6 +671,10 @@
   },
   "green_pct": 26.3,
   "built_pct": 70.5,
+  "transport_parts": {
+   "metro": 100,
+   "bus": 88
+  },
   "green_parts": {
    "cover": 43,
    "park": 99
@@ -563,11 +683,11 @@
    "schools": 85,
    "healthcare": 94,
    "daily": 98,
-   "transport": 100,
+   "transport": 94,
    "green": 71
   },
-  "score": 90,
-  "rank": 2
+  "score": 88,
+  "rank": 5
  },
  {
   "name": "Nizampet",
@@ -578,6 +698,10 @@
    "schools": 39,
    "healthcare": 69,
    "daily": 23
+  },
+  "bus": {
+   "stops": 3,
+   "trips": 480
   },
   "metro": {
    "name": "JNTU College",
@@ -593,6 +717,10 @@
   },
   "green_pct": 29.2,
   "built_pct": 62.3,
+  "transport_parts": {
+   "metro": 66,
+   "bus": 63
+  },
   "green_parts": {
    "cover": 48,
    "park": 88
@@ -601,11 +729,11 @@
    "schools": 86,
    "healthcare": 73,
    "daily": 66,
-   "transport": 66,
+   "transport": 65,
    "green": 68
   },
   "score": 72,
-  "rank": 38
+  "rank": 44
  },
  {
   "name": "Jubilee Hills",
@@ -616,6 +744,10 @@
    "schools": 20,
    "healthcare": 248,
    "daily": 61
+  },
+  "bus": {
+   "stops": 14,
+   "trips": 2303
   },
   "metro": {
    "name": "Peddamma Gudi",
@@ -631,6 +763,10 @@
   },
   "green_pct": 33.2,
   "built_pct": 65.5,
+  "transport_parts": {
+   "metro": 100,
+   "bus": 79
+  },
   "green_parts": {
    "cover": 54,
    "park": 95
@@ -639,11 +775,11 @@
    "schools": 71,
    "healthcare": 95,
    "daily": 85,
-   "transport": 100,
+   "transport": 90,
    "green": 75
   },
-  "score": 85,
-  "rank": 11
+  "score": 83,
+  "rank": 12
  },
  {
   "name": "Banjara Hills",
@@ -654,6 +790,10 @@
    "schools": 41,
    "healthcare": 329,
    "daily": 65
+  },
+  "bus": {
+   "stops": 9,
+   "trips": 2715
   },
   "metro": {
    "name": "Panjagutta",
@@ -669,6 +809,10 @@
   },
   "green_pct": 19.7,
   "built_pct": 79.4,
+  "transport_parts": {
+   "metro": 73,
+   "bus": 80
+  },
   "green_parts": {
    "cover": 32,
    "park": 90
@@ -677,11 +821,11 @@
    "schools": 87,
    "healthcare": 100,
    "daily": 86,
-   "transport": 73,
+   "transport": 77,
    "green": 61
   },
-  "score": 81,
-  "rank": 21
+  "score": 82,
+  "rank": 15
  },
  {
   "name": "Tolichowki",
@@ -692,6 +836,10 @@
    "schools": 53,
    "healthcare": 201,
    "daily": 47
+  },
+  "bus": {
+   "stops": 10,
+   "trips": 1865
   },
   "metro": {
    "name": "Jubilee Hills Checkpost",
@@ -707,6 +855,10 @@
   },
   "green_pct": 28.3,
   "built_pct": 69.5,
+  "transport_parts": {
+   "metro": 42,
+   "bus": 77
+  },
   "green_parts": {
    "cover": 46,
    "park": 100
@@ -715,11 +867,11 @@
    "schools": 93,
    "healthcare": 92,
    "daily": 80,
-   "transport": 42,
+   "transport": 60,
    "green": 73
   },
-  "score": 76,
-  "rank": 33
+  "score": 80,
+  "rank": 23
  },
  {
   "name": "Tellapur",
@@ -730,6 +882,10 @@
    "schools": 2,
    "healthcare": 8,
    "daily": 5
+  },
+  "bus": {
+   "stops": 8,
+   "trips": 432
   },
   "metro": {
    "name": "Miyapur Metro",
@@ -745,6 +901,10 @@
   },
   "green_pct": 41.3,
   "built_pct": 23.7,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 62
+  },
   "green_parts": {
    "cover": 68,
    "park": 33
@@ -753,10 +913,10 @@
    "schools": 26,
    "healthcare": 38,
    "daily": 37,
-   "transport": 0,
+   "transport": 31,
    "green": 51
   },
-  "score": 30,
+  "score": 37,
   "rank": 85
  },
  {
@@ -768,6 +928,10 @@
    "schools": 3,
    "healthcare": 0,
    "daily": 1
+  },
+  "bus": {
+   "stops": 2,
+   "trips": 414
   },
   "metro": {
    "name": "Raidurg",
@@ -783,6 +947,10 @@
   },
   "green_pct": 28.1,
   "built_pct": 18.2,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 61
+  },
   "green_parts": {
    "cover": 46,
    "park": 45
@@ -791,11 +959,11 @@
    "schools": 32,
    "healthcare": 0,
    "daily": 14,
-   "transport": 0,
+   "transport": 31,
    "green": 46
   },
-  "score": 18,
-  "rank": 87
+  "score": 25,
+  "rank": 86
  },
  {
   "name": "Puppalaguda",
@@ -806,6 +974,10 @@
    "schools": 46,
    "healthcare": 57,
    "daily": 47
+  },
+  "bus": {
+   "stops": 6,
+   "trips": 111
   },
   "metro": {
    "name": "Raidurg",
@@ -821,6 +993,10 @@
   },
   "green_pct": 27.8,
   "built_pct": 62.4,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 48
+  },
   "green_parts": {
    "cover": 46,
    "park": 100
@@ -829,11 +1005,11 @@
    "schools": 90,
    "healthcare": 70,
    "daily": 80,
-   "transport": 0,
+   "transport": 24,
    "green": 73
   },
-  "score": 63,
-  "rank": 51
+  "score": 67,
+  "rank": 57
  },
  {
   "name": "Gopanpally",
@@ -844,6 +1020,10 @@
    "schools": 1,
    "healthcare": 11,
    "daily": 4
+  },
+  "bus": {
+   "stops": 4,
+   "trips": 314
   },
   "metro": {
    "name": "Raidurg",
@@ -859,6 +1039,10 @@
   },
   "green_pct": 61.0,
   "built_pct": 23.6,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 58
+  },
   "green_parts": {
    "cover": 100,
    "park": 54
@@ -867,10 +1051,10 @@
    "schools": 16,
    "healthcare": 43,
    "daily": 33,
-   "transport": 0,
+   "transport": 29,
    "green": 77
   },
-  "score": 34,
+  "score": 40,
   "rank": 80
  },
  {
@@ -882,6 +1066,10 @@
    "schools": 10,
    "healthcare": 28,
    "daily": 6
+  },
+  "bus": {
+   "stops": 7,
+   "trips": 1621
   },
   "metro": {
    "name": "Miyapur Metro",
@@ -897,6 +1085,10 @@
   },
   "green_pct": 41.8,
   "built_pct": 43.3,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 75
+  },
   "green_parts": {
    "cover": 69,
    "park": 100
@@ -905,10 +1097,10 @@
    "schools": 56,
    "healthcare": 58,
    "daily": 40,
-   "transport": 0,
+   "transport": 38,
    "green": 85
   },
-  "score": 48,
+  "score": 55,
   "rank": 67
  },
  {
@@ -920,6 +1112,10 @@
    "schools": 15,
    "healthcare": 66,
    "daily": 25
+  },
+  "bus": {
+   "stops": 3,
+   "trips": 602
   },
   "metro": {
    "name": "Miyapur Metro",
@@ -935,6 +1131,10 @@
   },
   "green_pct": 22.2,
   "built_pct": 68.2,
+  "transport_parts": {
+   "metro": 69,
+   "bus": 65
+  },
   "green_parts": {
    "cover": 36,
    "park": 100
@@ -943,11 +1143,11 @@
    "schools": 65,
    "healthcare": 73,
    "daily": 67,
-   "transport": 69,
+   "transport": 67,
    "green": 68
   },
   "score": 68,
-  "rank": 45
+  "rank": 55
  },
  {
   "name": "Madinaguda",
@@ -958,6 +1158,10 @@
    "schools": 43,
    "healthcare": 96,
    "daily": 38
+  },
+  "bus": {
+   "stops": 7,
+   "trips": 4043
   },
   "metro": {
    "name": "Miyapur Metro",
@@ -973,6 +1177,10 @@
   },
   "green_pct": 26.9,
   "built_pct": 57.5,
+  "transport_parts": {
+   "metro": 38,
+   "bus": 84
+  },
   "green_parts": {
    "cover": 44,
    "park": 94
@@ -981,11 +1189,11 @@
    "schools": 88,
    "healthcare": 79,
    "daily": 76,
-   "transport": 38,
+   "transport": 61,
    "green": 69
   },
-  "score": 70,
-  "rank": 41
+  "score": 75,
+  "rank": 37
  },
  {
   "name": "Lingampally",
@@ -996,6 +1204,10 @@
    "schools": 25,
    "healthcare": 79,
    "daily": 45
+  },
+  "bus": {
+   "stops": 7,
+   "trips": 6103
   },
   "metro": {
    "name": "Miyapur Metro",
@@ -1011,6 +1223,10 @@
   },
   "green_pct": 34.5,
   "built_pct": 57.8,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 89
+  },
   "green_parts": {
    "cover": 57,
    "park": 100
@@ -1019,11 +1235,11 @@
    "schools": 76,
    "healthcare": 76,
    "daily": 79,
-   "transport": 0,
+   "transport": 45,
    "green": 79
   },
-  "score": 62,
-  "rank": 53
+  "score": 71,
+  "rank": 46
  },
  {
   "name": "Gandipet",
@@ -1034,6 +1250,10 @@
    "schools": 1,
    "healthcare": 5,
    "daily": 6
+  },
+  "bus": {
+   "stops": 5,
+   "trips": 336
   },
   "metro": {
    "name": "Raidurg",
@@ -1049,6 +1269,10 @@
   },
   "green_pct": 42.6,
   "built_pct": 21.8,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 59
+  },
   "green_parts": {
    "cover": 70,
    "park": 79
@@ -1057,10 +1281,10 @@
    "schools": 16,
    "healthcare": 31,
    "daily": 40,
-   "transport": 0,
+   "transport": 30,
    "green": 75
   },
-  "score": 32,
+  "score": 38,
   "rank": 84
  },
  {
@@ -1072,6 +1296,10 @@
    "schools": 19,
    "healthcare": 273,
    "daily": 39
+  },
+  "bus": {
+   "stops": 11,
+   "trips": 932
   },
   "metro": {
    "name": "Jubilee Hills Checkpost",
@@ -1087,6 +1315,10 @@
   },
   "green_pct": 30.4,
   "built_pct": 68.0,
+  "transport_parts": {
+   "metro": 76,
+   "bus": 70
+  },
   "green_parts": {
    "cover": 50,
    "park": 91
@@ -1095,11 +1327,11 @@
    "schools": 70,
    "healthcare": 97,
    "daily": 76,
-   "transport": 76,
+   "transport": 73,
    "green": 71
   },
-  "score": 78,
-  "rank": 27
+  "score": 77,
+  "rank": 32
  },
  {
   "name": "Shaikpet",
@@ -1110,6 +1342,10 @@
    "schools": 28,
    "healthcare": 252,
    "daily": 57
+  },
+  "bus": {
+   "stops": 16,
+   "trips": 2341
   },
   "metro": {
    "name": "Jubilee Hills Checkpost",
@@ -1125,6 +1361,10 @@
   },
   "green_pct": 22.7,
   "built_pct": 73.8,
+  "transport_parts": {
+   "metro": 48,
+   "bus": 79
+  },
   "green_parts": {
    "cover": 37,
    "park": 98
@@ -1133,11 +1373,11 @@
    "schools": 78,
    "healthcare": 95,
    "daily": 84,
-   "transport": 48,
+   "transport": 64,
    "green": 68
   },
-  "score": 75,
-  "rank": 36
+  "score": 78,
+  "rank": 30
  },
  {
   "name": "Moosapet",
@@ -1148,6 +1388,10 @@
    "schools": 16,
    "healthcare": 61,
    "daily": 27
+  },
+  "bus": {
+   "stops": 11,
+   "trips": 5991
   },
   "metro": {
    "name": "Moosapet",
@@ -1163,6 +1407,10 @@
   },
   "green_pct": 27.7,
   "built_pct": 66.6,
+  "transport_parts": {
+   "metro": 96,
+   "bus": 88
+  },
   "green_parts": {
    "cover": 45,
    "park": 97
@@ -1171,11 +1419,11 @@
    "schools": 66,
    "healthcare": 71,
    "daily": 69,
-   "transport": 96,
+   "transport": 92,
    "green": 71
   },
-  "score": 75,
-  "rank": 35
+  "score": 74,
+  "rank": 40
  },
  {
   "name": "Ameenpur",
@@ -1186,6 +1434,10 @@
    "schools": 6,
    "healthcare": 21,
    "daily": 6
+  },
+  "bus": {
+   "stops": 4,
+   "trips": 2
   },
   "metro": {
    "name": "Miyapur Metro",
@@ -1201,6 +1453,10 @@
   },
   "green_pct": 37.8,
   "built_pct": 44.2,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 11
+  },
   "green_parts": {
    "cover": 62,
    "park": 35
@@ -1209,11 +1465,11 @@
    "schools": 45,
    "healthcare": 53,
    "daily": 40,
-   "transport": 0,
+   "transport": 6,
    "green": 49
   },
-  "score": 37,
-  "rank": 78
+  "score": 39,
+  "rank": 81
  },
  {
   "name": "Patancheru",
@@ -1224,6 +1480,10 @@
    "schools": 5,
    "healthcare": 8,
    "daily": 25
+  },
+  "bus": {
+   "stops": 8,
+   "trips": 4625
   },
   "metro": {
    "name": "Miyapur Metro",
@@ -1239,6 +1499,10 @@
   },
   "green_pct": 29.5,
   "built_pct": 37.5,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 86
+  },
   "green_parts": {
    "cover": 48,
    "park": 100
@@ -1247,11 +1511,11 @@
    "schools": 42,
    "healthcare": 38,
    "daily": 67,
-   "transport": 0,
+   "transport": 43,
    "green": 74
   },
-  "score": 44,
-  "rank": 74
+  "score": 53,
+  "rank": 70
  },
  {
   "name": "Ameerpet",
@@ -1262,6 +1526,10 @@
    "schools": 58,
    "healthcare": 201,
    "daily": 126
+  },
+  "bus": {
+   "stops": 27,
+   "trips": 7527
   },
   "metro": {
    "name": "Ameerpet (Red Line)",
@@ -1277,6 +1545,10 @@
   },
   "green_pct": 19.7,
   "built_pct": 78.6,
+  "transport_parts": {
+   "metro": 100,
+   "bus": 91
+  },
   "green_parts": {
    "cover": 32,
    "park": 100
@@ -1285,10 +1557,10 @@
    "schools": 95,
    "healthcare": 92,
    "daily": 100,
-   "transport": 100,
+   "transport": 96,
    "green": 66
   },
-  "score": 91,
+  "score": 90,
   "rank": 1
  },
  {
@@ -1300,6 +1572,10 @@
    "schools": 23,
    "healthcare": 79,
    "daily": 39
+  },
+  "bus": {
+   "stops": 9,
+   "trips": 3262
   },
   "metro": {
    "name": "Prakash Nagar",
@@ -1315,6 +1591,10 @@
   },
   "green_pct": 29.5,
   "built_pct": 63.2,
+  "transport_parts": {
+   "metro": 100,
+   "bus": 82
+  },
   "green_parts": {
    "cover": 48,
    "park": 100
@@ -1323,11 +1603,11 @@
    "schools": 74,
    "healthcare": 76,
    "daily": 76,
-   "transport": 100,
+   "transport": 91,
    "green": 74
   },
-  "score": 80,
-  "rank": 22
+  "score": 78,
+  "rank": 24
  },
  {
   "name": "Somajiguda",
@@ -1338,6 +1618,10 @@
    "schools": 33,
    "healthcare": 190,
    "daily": 92
+  },
+  "bus": {
+   "stops": 24,
+   "trips": 5808
   },
   "metro": {
    "name": "Irrum Manzil",
@@ -1353,6 +1637,10 @@
   },
   "green_pct": 18.2,
   "built_pct": 62.6,
+  "transport_parts": {
+   "metro": 98,
+   "bus": 88
+  },
   "green_parts": {
    "cover": 30,
    "park": 100
@@ -1361,10 +1649,10 @@
    "schools": 82,
    "healthcare": 91,
    "daily": 94,
-   "transport": 98,
+   "transport": 93,
    "green": 65
   },
-  "score": 86,
+  "score": 85,
   "rank": 9
  },
  {
@@ -1376,6 +1664,10 @@
    "schools": 23,
    "healthcare": 221,
    "daily": 44
+  },
+  "bus": {
+   "stops": 20,
+   "trips": 7387
   },
   "metro": {
    "name": "Khairatabad",
@@ -1391,6 +1683,10 @@
   },
   "green_pct": 14.4,
   "built_pct": 66.4,
+  "transport_parts": {
+   "metro": 100,
+   "bus": 91
+  },
   "green_parts": {
    "cover": 24,
    "park": 100
@@ -1399,11 +1695,11 @@
    "schools": 74,
    "healthcare": 93,
    "daily": 79,
-   "transport": 100,
+   "transport": 96,
    "green": 62
   },
-  "score": 82,
-  "rank": 17
+  "score": 81,
+  "rank": 18
  },
  {
   "name": "Himayatnagar",
@@ -1414,6 +1710,10 @@
    "schools": 72,
    "healthcare": 242,
    "daily": 116
+  },
+  "bus": {
+   "stops": 35,
+   "trips": 3029
   },
   "metro": {
    "name": "Chikkadpally",
@@ -1429,6 +1729,10 @@
   },
   "green_pct": 10.5,
   "built_pct": 83.1,
+  "transport_parts": {
+   "metro": 93,
+   "bus": 82
+  },
   "green_parts": {
    "cover": 17,
    "park": 97
@@ -1437,11 +1741,11 @@
    "schools": 100,
    "healthcare": 95,
    "daily": 98,
-   "transport": 93,
+   "transport": 88,
    "green": 57
   },
-  "score": 89,
-  "rank": 5
+  "score": 88,
+  "rank": 4
  },
  {
   "name": "Abids",
@@ -1452,6 +1756,10 @@
    "schools": 53,
    "healthcare": 274,
    "daily": 122
+  },
+  "bus": {
+   "stops": 24,
+   "trips": 9593
   },
   "metro": {
    "name": "Gandhi Bhavan",
@@ -1467,6 +1775,10 @@
   },
   "green_pct": 10.3,
   "built_pct": 88.5,
+  "transport_parts": {
+   "metro": 98,
+   "bus": 93
+  },
   "green_parts": {
    "cover": 17,
    "park": 100
@@ -1475,11 +1787,11 @@
    "schools": 93,
    "healthcare": 97,
    "daily": 99,
-   "transport": 98,
+   "transport": 96,
    "green": 59
   },
   "score": 89,
-  "rank": 4
+  "rank": 2
  },
  {
   "name": "Mehdipatnam",
@@ -1490,6 +1802,10 @@
    "schools": 26,
    "healthcare": 148,
    "daily": 48
+  },
+  "bus": {
+   "stops": 17,
+   "trips": 7978
   },
   "metro": {
    "name": "Khairatabad",
@@ -1505,6 +1821,10 @@
   },
   "green_pct": 24.6,
   "built_pct": 74.4,
+  "transport_parts": {
+   "metro": 35,
+   "bus": 91
+  },
   "green_parts": {
    "cover": 40,
    "park": 100
@@ -1513,11 +1833,11 @@
    "schools": 77,
    "healthcare": 86,
    "daily": 80,
-   "transport": 35,
+   "transport": 63,
    "green": 70
   },
-  "score": 70,
-  "rank": 43
+  "score": 75,
+  "rank": 38
  },
  {
   "name": "Panjagutta",
@@ -1528,6 +1848,10 @@
    "schools": 38,
    "healthcare": 269,
    "daily": 118
+  },
+  "bus": {
+   "stops": 27,
+   "trips": 6220
   },
   "metro": {
    "name": "Panjagutta",
@@ -1543,6 +1867,10 @@
   },
   "green_pct": 15.5,
   "built_pct": 76.4,
+  "transport_parts": {
+   "metro": 100,
+   "bus": 89
+  },
   "green_parts": {
    "cover": 25,
    "park": 100
@@ -1551,10 +1879,10 @@
    "schools": 85,
    "healthcare": 97,
    "daily": 99,
-   "transport": 100,
+   "transport": 95,
    "green": 63
   },
-  "score": 89,
+  "score": 88,
   "rank": 6
  },
  {
@@ -1566,6 +1894,10 @@
    "schools": 62,
    "healthcare": 192,
    "daily": 52
+  },
+  "bus": {
+   "stops": 16,
+   "trips": 4302
   },
   "metro": {
    "name": "Nampally",
@@ -1581,6 +1913,10 @@
   },
   "green_pct": 9.9,
   "built_pct": 89.2,
+  "transport_parts": {
+   "metro": 100,
+   "bus": 85
+  },
   "green_parts": {
    "cover": 16,
    "park": 90
@@ -1589,11 +1925,11 @@
    "schools": 97,
    "healthcare": 91,
    "daily": 82,
-   "transport": 100,
+   "transport": 93,
    "green": 53
   },
-  "score": 85,
-  "rank": 13
+  "score": 83,
+  "rank": 14
  },
  {
   "name": "Koti",
@@ -1604,6 +1940,10 @@
    "schools": 36,
    "healthcare": 255,
    "daily": 109
+  },
+  "bus": {
+   "stops": 24,
+   "trips": 12324
   },
   "metro": {
    "name": "Sultan Bazar",
@@ -1619,6 +1959,10 @@
   },
   "green_pct": 10.4,
   "built_pct": 88.4,
+  "transport_parts": {
+   "metro": 100,
+   "bus": 96
+  },
   "green_parts": {
    "cover": 17,
    "park": 100
@@ -1627,11 +1971,11 @@
    "schools": 84,
    "healthcare": 96,
    "daily": 97,
-   "transport": 100,
+   "transport": 98,
    "green": 59
   },
   "score": 87,
-  "rank": 8
+  "rank": 7
  },
  {
   "name": "Lakdikapul",
@@ -1642,6 +1986,10 @@
    "schools": 26,
    "healthcare": 231,
    "daily": 69
+  },
+  "bus": {
+   "stops": 21,
+   "trips": 9313
   },
   "metro": {
    "name": "Lakdi-ka-pul",
@@ -1657,6 +2005,10 @@
   },
   "green_pct": 14.1,
   "built_pct": 78.2,
+  "transport_parts": {
+   "metro": 99,
+   "bus": 93
+  },
   "green_parts": {
    "cover": 23,
    "park": 81
@@ -1665,11 +2017,11 @@
    "schools": 77,
    "healthcare": 94,
    "daily": 88,
-   "transport": 99,
+   "transport": 96,
    "green": 52
   },
-  "score": 82,
-  "rank": 18
+  "score": 81,
+  "rank": 19
  },
  {
   "name": "Masab Tank",
@@ -1680,6 +2032,10 @@
    "schools": 25,
    "healthcare": 263,
    "daily": 68
+  },
+  "bus": {
+   "stops": 16,
+   "trips": 5644
   },
   "metro": {
    "name": "Khairatabad",
@@ -1695,6 +2051,10 @@
   },
   "green_pct": 14.5,
   "built_pct": 84.7,
+  "transport_parts": {
+   "metro": 79,
+   "bus": 88
+  },
   "green_parts": {
    "cover": 24,
    "park": 100
@@ -1703,11 +2063,11 @@
    "schools": 76,
    "healthcare": 96,
    "daily": 87,
-   "transport": 79,
+   "transport": 84,
    "green": 62
   },
-  "score": 80,
-  "rank": 23
+  "score": 81,
+  "rank": 20
  },
  {
   "name": "Narayanguda",
@@ -1718,6 +2078,10 @@
    "schools": 72,
    "healthcare": 264,
    "daily": 107
+  },
+  "bus": {
+   "stops": 37,
+   "trips": 4261
   },
   "metro": {
    "name": "Narayanaguda",
@@ -1733,6 +2097,10 @@
   },
   "green_pct": 11.2,
   "built_pct": 87.1,
+  "transport_parts": {
+   "metro": 100,
+   "bus": 85
+  },
   "green_parts": {
    "cover": 18,
    "park": 100
@@ -1741,10 +2109,10 @@
    "schools": 100,
    "healthcare": 96,
    "daily": 97,
-   "transport": 100,
+   "transport": 93,
    "green": 59
   },
-  "score": 90,
+  "score": 89,
   "rank": 3
  },
  {
@@ -1756,6 +2124,10 @@
    "schools": 29,
    "healthcare": 98,
    "daily": 48
+  },
+  "bus": {
+   "stops": 20,
+   "trips": 2678
   },
   "metro": {
    "name": "Musheerabad",
@@ -1771,6 +2143,10 @@
   },
   "green_pct": 11.3,
   "built_pct": 84.0,
+  "transport_parts": {
+   "metro": 100,
+   "bus": 80
+  },
   "green_parts": {
    "cover": 19,
    "park": 100
@@ -1779,11 +2155,11 @@
    "schools": 79,
    "healthcare": 79,
    "daily": 80,
-   "transport": 100,
+   "transport": 90,
    "green": 60
   },
-  "score": 80,
-  "rank": 24
+  "score": 78,
+  "rank": 28
  },
  {
   "name": "Amberpet",
@@ -1794,6 +2170,10 @@
    "schools": 20,
    "healthcare": 114,
    "daily": 23
+  },
+  "bus": {
+   "stops": 18,
+   "trips": 2204
   },
   "metro": {
    "name": "Musarambagh",
@@ -1809,6 +2189,10 @@
   },
   "green_pct": 22.8,
   "built_pct": 72.7,
+  "transport_parts": {
+   "metro": 68,
+   "bus": 78
+  },
   "green_parts": {
    "cover": 37,
    "park": 61
@@ -1817,11 +2201,11 @@
    "schools": 71,
    "healthcare": 82,
    "daily": 66,
-   "transport": 68,
+   "transport": 73,
    "green": 49
   },
-  "score": 67,
-  "rank": 48
+  "score": 68,
+  "rank": 54
  },
  {
   "name": "Vidyanagar",
@@ -1832,6 +2216,10 @@
    "schools": 51,
    "healthcare": 131,
    "daily": 72
+  },
+  "bus": {
+   "stops": 31,
+   "trips": 3351
   },
   "metro": {
    "name": "RTC Cross Roads",
@@ -1847,6 +2235,10 @@
   },
   "green_pct": 18.0,
   "built_pct": 80.9,
+  "transport_parts": {
+   "metro": 78,
+   "bus": 83
+  },
   "green_parts": {
    "cover": 30,
    "park": 100
@@ -1855,11 +2247,11 @@
    "schools": 92,
    "healthcare": 84,
    "daily": 89,
-   "transport": 78,
+   "transport": 81,
    "green": 65
   },
   "score": 82,
-  "rank": 20
+  "rank": 17
  },
  {
   "name": "Secunderabad",
@@ -1870,6 +2262,10 @@
    "schools": 38,
    "healthcare": 150,
    "daily": 69
+  },
+  "bus": {
+   "stops": 30,
+   "trips": 18679
   },
   "metro": {
    "name": "Secunderabad West",
@@ -1885,6 +2281,10 @@
   },
   "green_pct": 14.4,
   "built_pct": 82.7,
+  "transport_parts": {
+   "metro": 100,
+   "bus": 100
+  },
   "green_parts": {
    "cover": 24,
    "park": 94
@@ -1897,7 +2297,7 @@
    "green": 59
   },
   "score": 84,
-  "rank": 14
+  "rank": 11
  },
  {
   "name": "Kompally",
@@ -1908,6 +2308,10 @@
    "schools": 10,
    "healthcare": 19,
    "daily": 20
+  },
+  "bus": {
+   "stops": 6,
+   "trips": 278
   },
   "metro": {
    "name": "Balanagar",
@@ -1923,6 +2327,10 @@
   },
   "green_pct": 49.7,
   "built_pct": 29.8,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 57
+  },
   "green_parts": {
    "cover": 81,
    "park": 65
@@ -1931,11 +2339,11 @@
    "schools": 56,
    "healthcare": 52,
    "daily": 63,
-   "transport": 0,
+   "transport": 29,
    "green": 73
   },
-  "score": 49,
-  "rank": 65
+  "score": 55,
+  "rank": 66
  },
  {
   "name": "Alwal",
@@ -1946,6 +2354,10 @@
    "schools": 24,
    "healthcare": 40,
    "daily": 43
+  },
+  "bus": {
+   "stops": 16,
+   "trips": 1377
   },
   "metro": {
    "name": "JBS",
@@ -1961,6 +2373,10 @@
   },
   "green_pct": 29.2,
   "built_pct": 66.9,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 73
+  },
   "green_parts": {
    "cover": 48,
    "park": 95
@@ -1969,11 +2385,11 @@
    "schools": 75,
    "healthcare": 64,
    "daily": 78,
-   "transport": 0,
+   "transport": 37,
    "green": 72
   },
-  "score": 58,
-  "rank": 59
+  "score": 65,
+  "rank": 58
  },
  {
   "name": "Bowenpally",
@@ -1984,6 +2400,10 @@
    "schools": 20,
    "healthcare": 41,
    "daily": 20
+  },
+  "bus": {
+   "stops": 8,
+   "trips": 3014
   },
   "metro": {
    "name": "Prakash Nagar",
@@ -1999,6 +2419,10 @@
   },
   "green_pct": 36.0,
   "built_pct": 60.4,
+  "transport_parts": {
+   "metro": 58,
+   "bus": 81
+  },
   "green_parts": {
    "cover": 59,
    "park": 90
@@ -2007,11 +2431,11 @@
    "schools": 71,
    "healthcare": 64,
    "daily": 63,
-   "transport": 58,
+   "transport": 70,
    "green": 75
   },
-  "score": 66,
-  "rank": 49
+  "score": 69,
+  "rank": 50
  },
  {
   "name": "Sainikpuri",
@@ -2022,6 +2446,10 @@
    "schools": 33,
    "healthcare": 65,
    "daily": 61
+  },
+  "bus": {
+   "stops": 8,
+   "trips": 1328
   },
   "metro": {
    "name": "Mettuguda",
@@ -2037,6 +2465,10 @@
   },
   "green_pct": 23.5,
   "built_pct": 72.4,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 73
+  },
   "green_parts": {
    "cover": 39,
    "park": 100
@@ -2045,11 +2477,11 @@
    "schools": 82,
    "healthcare": 72,
    "daily": 85,
-   "transport": 0,
+   "transport": 37,
    "green": 70
   },
-  "score": 62,
-  "rank": 54
+  "score": 69,
+  "rank": 53
  },
  {
   "name": "Malkajgiri",
@@ -2060,6 +2492,10 @@
    "schools": 30,
    "healthcare": 62,
    "daily": 62
+  },
+  "bus": {
+   "stops": 16,
+   "trips": 1533
   },
   "metro": {
    "name": "Mettuguda",
@@ -2075,6 +2511,10 @@
   },
   "green_pct": 25.6,
   "built_pct": 72.2,
+  "transport_parts": {
+   "metro": 55,
+   "bus": 75
+  },
   "green_parts": {
    "cover": 42,
    "park": 74
@@ -2083,11 +2523,11 @@
    "schools": 80,
    "healthcare": 71,
    "daily": 86,
-   "transport": 55,
+   "transport": 65,
    "green": 58
   },
-  "score": 70,
-  "rank": 42
+  "score": 72,
+  "rank": 43
  },
  {
   "name": "Tarnaka",
@@ -2098,6 +2538,10 @@
    "schools": 33,
    "healthcare": 45,
    "daily": 38
+  },
+  "bus": {
+   "stops": 13,
+   "trips": 5591
   },
   "metro": {
    "name": "Habsiguda",
@@ -2113,6 +2557,10 @@
   },
   "green_pct": 35.6,
   "built_pct": 61.8,
+  "transport_parts": {
+   "metro": 90,
+   "bus": 88
+  },
   "green_parts": {
    "cover": 58,
    "park": 74
@@ -2121,11 +2569,11 @@
    "schools": 82,
    "healthcare": 66,
    "daily": 76,
-   "transport": 90,
+   "transport": 89,
    "green": 66
   },
   "score": 76,
-  "rank": 32
+  "rank": 36
  },
  {
   "name": "Bachupally",
@@ -2136,6 +2584,10 @@
    "schools": 9,
    "healthcare": 16,
    "daily": 9
+  },
+  "bus": {
+   "stops": 10,
+   "trips": 981
   },
   "metro": {
    "name": "Miyapur",
@@ -2151,6 +2603,10 @@
   },
   "green_pct": 37.2,
   "built_pct": 50.2,
+  "transport_parts": {
+   "metro": 10,
+   "bus": 70
+  },
   "green_parts": {
    "cover": 61,
    "park": 83
@@ -2159,10 +2615,10 @@
    "schools": 54,
    "healthcare": 49,
    "daily": 48,
-   "transport": 10,
+   "transport": 40,
    "green": 72
   },
-  "score": 47,
+  "score": 53,
   "rank": 68
  },
  {
@@ -2174,6 +2630,10 @@
    "schools": 23,
    "healthcare": 92,
    "daily": 54
+  },
+  "bus": {
+   "stops": 11,
+   "trips": 4158
   },
   "metro": {
    "name": "Tarnaka",
@@ -2189,6 +2649,10 @@
   },
   "green_pct": 28.6,
   "built_pct": 68.5,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 85
+  },
   "green_parts": {
    "cover": 47,
    "park": 99
@@ -2197,11 +2661,11 @@
    "schools": 74,
    "healthcare": 78,
    "daily": 83,
-   "transport": 0,
+   "transport": 43,
    "green": 73
   },
-  "score": 62,
-  "rank": 52
+  "score": 70,
+  "rank": 47
  },
  {
   "name": "AS Rao Nagar",
@@ -2212,6 +2676,10 @@
    "schools": 33,
    "healthcare": 95,
    "daily": 61
+  },
+  "bus": {
+   "stops": 11,
+   "trips": 1686
   },
   "metro": {
    "name": "Mettuguda",
@@ -2227,6 +2695,10 @@
   },
   "green_pct": 11.4,
   "built_pct": 85.4,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 76
+  },
   "green_parts": {
    "cover": 19,
    "park": 100
@@ -2235,11 +2707,11 @@
    "schools": 82,
    "healthcare": 79,
    "daily": 85,
-   "transport": 0,
+   "transport": 38,
    "green": 60
   },
-  "score": 61,
-  "rank": 55
+  "score": 69,
+  "rank": 49
  },
  {
   "name": "Kapra",
@@ -2250,6 +2722,10 @@
    "schools": 26,
    "healthcare": 93,
    "daily": 67
+  },
+  "bus": {
+   "stops": 8,
+   "trips": 1686
   },
   "metro": {
    "name": "Mettuguda",
@@ -2265,6 +2741,10 @@
   },
   "green_pct": 17.3,
   "built_pct": 77.1,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 76
+  },
   "green_parts": {
    "cover": 28,
    "park": 100
@@ -2273,11 +2753,11 @@
    "schools": 77,
    "healthcare": 78,
    "daily": 87,
-   "transport": 0,
+   "transport": 38,
    "green": 64
   },
-  "score": 61,
-  "rank": 56
+  "score": 69,
+  "rank": 52
  },
  {
   "name": "Suchitra",
@@ -2288,6 +2768,10 @@
    "schools": 10,
    "healthcare": 36,
    "daily": 23
+  },
+  "bus": {
+   "stops": 11,
+   "trips": 638
   },
   "metro": {
    "name": "JBS",
@@ -2303,6 +2787,10 @@
   },
   "green_pct": 45.2,
   "built_pct": 48.9,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 66
+  },
   "green_parts": {
    "cover": 74,
    "park": 0
@@ -2311,10 +2799,10 @@
    "schools": 56,
    "healthcare": 62,
    "daily": 66,
-   "transport": 0,
+   "transport": 33,
    "green": 37
   },
-  "score": 44,
+  "score": 51,
   "rank": 75
  },
  {
@@ -2326,6 +2814,10 @@
    "schools": 7,
    "healthcare": 14,
    "daily": 20
+  },
+  "bus": {
+   "stops": 1,
+   "trips": 154
   },
   "metro": {
    "name": "KPHB Colony",
@@ -2341,6 +2833,10 @@
   },
   "green_pct": 32.7,
   "built_pct": 29.2,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 51
+  },
   "green_parts": {
    "cover": 54,
    "park": 0
@@ -2349,11 +2845,11 @@
    "schools": 48,
    "healthcare": 47,
    "daily": 63,
-   "transport": 0,
+   "transport": 26,
    "green": 27
   },
-  "score": 37,
-  "rank": 79
+  "score": 42,
+  "rank": 78
  },
  {
   "name": "Shamirpet",
@@ -2364,6 +2860,10 @@
    "schools": 2,
    "healthcare": 0,
    "daily": 0
+  },
+  "bus": {
+   "stops": 11,
+   "trips": 178
   },
   "metro": {
    "name": "JBS",
@@ -2379,6 +2879,10 @@
   },
   "green_pct": 54.1,
   "built_pct": 8.6,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 53
+  },
   "green_parts": {
    "cover": 89,
    "park": 0
@@ -2387,10 +2891,10 @@
    "schools": 26,
    "healthcare": 0,
    "daily": 0,
-   "transport": 0,
+   "transport": 27,
    "green": 45
   },
-  "score": 14,
+  "score": 20,
   "rank": 88
  },
  {
@@ -2402,6 +2906,10 @@
    "schools": 28,
    "healthcare": 41,
    "daily": 55
+  },
+  "bus": {
+   "stops": 16,
+   "trips": 7783
   },
   "metro": {
    "name": "Uppal",
@@ -2417,6 +2925,10 @@
   },
   "green_pct": 29.5,
   "built_pct": 65.2,
+  "transport_parts": {
+   "metro": 100,
+   "bus": 91
+  },
   "green_parts": {
    "cover": 48,
    "park": 79
@@ -2425,11 +2937,11 @@
    "schools": 78,
    "healthcare": 64,
    "daily": 83,
-   "transport": 100,
+   "transport": 96,
    "green": 64
   },
-  "score": 78,
-  "rank": 28
+  "score": 77,
+  "rank": 35
  },
  {
   "name": "LB Nagar",
@@ -2440,6 +2952,10 @@
    "schools": 23,
    "healthcare": 114,
    "daily": 66
+  },
+  "bus": {
+   "stops": 16,
+   "trips": 7404
   },
   "metro": {
    "name": "L. B. Nagar Metro Station",
@@ -2455,6 +2971,10 @@
   },
   "green_pct": 7.2,
   "built_pct": 90.5,
+  "transport_parts": {
+   "metro": 100,
+   "bus": 91
+  },
   "green_parts": {
    "cover": 12,
    "park": 92
@@ -2463,10 +2983,10 @@
    "schools": 74,
    "healthcare": 82,
    "daily": 87,
-   "transport": 100,
+   "transport": 96,
    "green": 52
   },
-  "score": 79,
+  "score": 78,
   "rank": 26
  },
  {
@@ -2478,6 +2998,10 @@
    "schools": 53,
    "healthcare": 139,
    "daily": 90
+  },
+  "bus": {
+   "stops": 11,
+   "trips": 4354
   },
   "metro": {
    "name": "Dilsukh Nagar",
@@ -2493,6 +3017,10 @@
   },
   "green_pct": 13.8,
   "built_pct": 80.8,
+  "transport_parts": {
+   "metro": 100,
+   "bus": 85
+  },
   "green_parts": {
    "cover": 23,
    "park": 87
@@ -2501,10 +3029,10 @@
    "schools": 93,
    "healthcare": 85,
    "daily": 93,
-   "transport": 100,
+   "transport": 93,
    "green": 55
   },
-  "score": 85,
+  "score": 84,
   "rank": 10
  },
  {
@@ -2516,6 +3044,10 @@
    "schools": 16,
    "healthcare": 43,
    "daily": 36
+  },
+  "bus": {
+   "stops": 9,
+   "trips": 4347
   },
   "metro": {
    "name": "NGRI",
@@ -2531,6 +3063,10 @@
   },
   "green_pct": 45.0,
   "built_pct": 50.0,
+  "transport_parts": {
+   "metro": 100,
+   "bus": 85
+  },
   "green_parts": {
    "cover": 74,
    "park": 100
@@ -2539,11 +3075,11 @@
    "schools": 66,
    "healthcare": 65,
    "daily": 75,
-   "transport": 100,
+   "transport": 93,
    "green": 87
   },
-  "score": 79,
-  "rank": 25
+  "score": 77,
+  "rank": 33
  },
  {
   "name": "Nagole",
@@ -2554,6 +3090,10 @@
    "schools": 16,
    "healthcare": 59,
    "daily": 39
+  },
+  "bus": {
+   "stops": 12,
+   "trips": 4806
   },
   "metro": {
    "name": "Nagole",
@@ -2569,6 +3109,10 @@
   },
   "green_pct": 22.0,
   "built_pct": 70.8,
+  "transport_parts": {
+   "metro": 78,
+   "bus": 86
+  },
   "green_parts": {
    "cover": 36,
    "park": 76
@@ -2577,11 +3121,11 @@
    "schools": 66,
    "healthcare": 71,
    "daily": 76,
-   "transport": 78,
+   "transport": 82,
    "green": 56
   },
-  "score": 69,
-  "rank": 44
+  "score": 70,
+  "rank": 48
  },
  {
   "name": "Vanasthalipuram",
@@ -2592,6 +3136,10 @@
    "schools": 28,
    "healthcare": 84,
    "daily": 56
+  },
+  "bus": {
+   "stops": 26,
+   "trips": 3721
   },
   "metro": {
    "name": "L. B. Nagar Metro Station",
@@ -2607,6 +3155,10 @@
   },
   "green_pct": 12.5,
   "built_pct": 85.1,
+  "transport_parts": {
+   "metro": 43,
+   "bus": 84
+  },
   "green_parts": {
    "cover": 20,
    "park": 100
@@ -2615,11 +3167,11 @@
    "schools": 78,
    "healthcare": 77,
    "daily": 83,
-   "transport": 43,
+   "transport": 64,
    "green": 60
   },
-  "score": 68,
-  "rank": 47
+  "score": 72,
+  "rank": 45
  },
  {
   "name": "Boduppal",
@@ -2630,6 +3182,10 @@
    "schools": 20,
    "healthcare": 38,
    "daily": 25
+  },
+  "bus": {
+   "stops": 15,
+   "trips": 556
   },
   "metro": {
    "name": "Uppal",
@@ -2645,6 +3201,10 @@
   },
   "green_pct": 19.8,
   "built_pct": 73.6,
+  "transport_parts": {
+   "metro": 39,
+   "bus": 64
+  },
   "green_parts": {
    "cover": 32,
    "park": 68
@@ -2653,11 +3213,11 @@
    "schools": 71,
    "healthcare": 63,
    "daily": 67,
-   "transport": 39,
+   "transport": 52,
    "green": 50
   },
-  "score": 58,
-  "rank": 60
+  "score": 61,
+  "rank": 62
  },
  {
   "name": "Saroornagar",
@@ -2668,6 +3228,10 @@
    "schools": 47,
    "healthcare": 152,
    "daily": 63
+  },
+  "bus": {
+   "stops": 21,
+   "trips": 4070
   },
   "metro": {
    "name": "Victoria Memorial",
@@ -2683,6 +3247,10 @@
   },
   "green_pct": 5.2,
   "built_pct": 91.0,
+  "transport_parts": {
+   "metro": 99,
+   "bus": 85
+  },
   "green_parts": {
    "cover": 9,
    "park": 100
@@ -2691,11 +3259,11 @@
    "schools": 90,
    "healthcare": 87,
    "daily": 86,
-   "transport": 99,
+   "transport": 92,
    "green": 55
   },
-  "score": 83,
-  "rank": 15
+  "score": 82,
+  "rank": 16
  },
  {
   "name": "Kothapet",
@@ -2706,6 +3274,10 @@
    "schools": 33,
    "healthcare": 98,
    "daily": 55
+  },
+  "bus": {
+   "stops": 15,
+   "trips": 4526
   },
   "metro": {
    "name": "Victoria Memorial",
@@ -2721,6 +3293,10 @@
   },
   "green_pct": 14.4,
   "built_pct": 81.2,
+  "transport_parts": {
+   "metro": 80,
+   "bus": 86
+  },
   "green_parts": {
    "cover": 24,
    "park": 99
@@ -2729,11 +3305,11 @@
    "schools": 82,
    "healthcare": 79,
    "daily": 83,
-   "transport": 80,
+   "transport": 83,
    "green": 62
   },
-  "score": 77,
-  "rank": 30
+  "score": 78,
+  "rank": 25
  },
  {
   "name": "Ramanthapur",
@@ -2744,6 +3320,10 @@
    "schools": 21,
    "healthcare": 51,
    "daily": 25
+  },
+  "bus": {
+   "stops": 7,
+   "trips": 168
   },
   "metro": {
    "name": "Chaitanyapuri",
@@ -2759,6 +3339,10 @@
   },
   "green_pct": 27.8,
   "built_pct": 66.7,
+  "transport_parts": {
+   "metro": 61,
+   "bus": 52
+  },
   "green_parts": {
    "cover": 46,
    "park": 79
@@ -2767,11 +3351,11 @@
    "schools": 72,
    "healthcare": 68,
    "daily": 67,
-   "transport": 61,
+   "transport": 57,
    "green": 63
   },
-  "score": 66,
-  "rank": 50
+  "score": 65,
+  "rank": 60
  },
  {
   "name": "Hayathnagar",
@@ -2782,6 +3366,10 @@
    "schools": 12,
    "healthcare": 19,
    "daily": 27
+  },
+  "bus": {
+   "stops": 9,
+   "trips": 3736
   },
   "metro": {
    "name": "L. B. Nagar Metro Station",
@@ -2797,6 +3385,10 @@
   },
   "green_pct": 27.3,
   "built_pct": 55.0,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 84
+  },
   "green_parts": {
    "cover": 45,
    "park": 89
@@ -2805,10 +3397,10 @@
    "schools": 60,
    "healthcare": 52,
    "daily": 69,
-   "transport": 0,
+   "transport": 42,
    "green": 67
   },
-  "score": 50,
+  "score": 58,
   "rank": 64
  },
  {
@@ -2820,6 +3412,10 @@
    "schools": 11,
    "healthcare": 6,
    "daily": 16
+  },
+  "bus": {
+   "stops": 5,
+   "trips": 1368
   },
   "metro": {
    "name": "Uppal",
@@ -2835,6 +3431,10 @@
   },
   "green_pct": 51.3,
   "built_pct": 23.9,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 73
+  },
   "green_parts": {
    "cover": 84,
    "park": 0
@@ -2843,10 +3443,10 @@
    "schools": 58,
    "healthcare": 34,
    "daily": 58,
-   "transport": 0,
+   "transport": 37,
    "green": 42
   },
-  "score": 38,
+  "score": 46,
   "rank": 77
  },
  {
@@ -2858,6 +3458,10 @@
    "schools": 3,
    "healthcare": 1,
    "daily": 0
+  },
+  "bus": {
+   "stops": 0,
+   "trips": 0
   },
   "metro": {
    "name": "Uppal",
@@ -2873,6 +3477,10 @@
   },
   "green_pct": 59.3,
   "built_pct": 19.9,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 0
+  },
   "green_parts": {
    "cover": 97,
    "park": 67
@@ -2885,7 +3493,7 @@
    "green": 82
   },
   "score": 25,
-  "rank": 86
+  "rank": 87
  },
  {
   "name": "Attapur",
@@ -2896,6 +3504,10 @@
    "schools": 24,
    "healthcare": 76,
    "daily": 54
+  },
+  "bus": {
+   "stops": 8,
+   "trips": 2232
   },
   "metro": {
    "name": "Gandhi Bhavan",
@@ -2911,6 +3523,10 @@
   },
   "green_pct": 16.7,
   "built_pct": 79.7,
+  "transport_parts": {
+   "metro": 1,
+   "bus": 78
+  },
   "green_parts": {
    "cover": 27,
    "park": 78
@@ -2919,11 +3535,11 @@
    "schools": 75,
    "healthcare": 75,
    "daily": 83,
-   "transport": 1,
+   "transport": 40,
    "green": 53
   },
-  "score": 57,
-  "rank": 61
+  "score": 65,
+  "rank": 59
  },
  {
   "name": "Rajendranagar",
@@ -2934,6 +3550,10 @@
    "schools": 3,
    "healthcare": 16,
    "daily": 4
+  },
+  "bus": {
+   "stops": 10,
+   "trips": 637
   },
   "metro": {
    "name": "Gandhi Bhavan",
@@ -2949,6 +3569,10 @@
   },
   "green_pct": 44.6,
   "built_pct": 39.9,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 66
+  },
   "green_parts": {
    "cover": 73,
    "park": 40
@@ -2957,11 +3581,11 @@
    "schools": 32,
    "healthcare": 49,
    "daily": 33,
-   "transport": 0,
+   "transport": 33,
    "green": 57
   },
-  "score": 34,
-  "rank": 82
+  "score": 41,
+  "rank": 79
  },
  {
   "name": "Shamshabad",
@@ -2972,6 +3596,10 @@
    "schools": 22,
    "healthcare": 9,
    "daily": 28
+  },
+  "bus": {
+   "stops": 5,
+   "trips": 1345
   },
   "metro": {
    "name": "Gandhi Bhavan",
@@ -2987,6 +3615,10 @@
   },
   "green_pct": 48.6,
   "built_pct": 29.7,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 73
+  },
   "green_parts": {
    "cover": 80,
    "park": 0
@@ -2995,11 +3627,11 @@
    "schools": 73,
    "healthcare": 40,
    "daily": 70,
-   "transport": 0,
+   "transport": 37,
    "green": 40
   },
-  "score": 45,
-  "rank": 72
+  "score": 52,
+  "rank": 71
  },
  {
   "name": "Charminar",
@@ -3010,6 +3642,10 @@
    "schools": 54,
    "healthcare": 115,
    "daily": 73
+  },
+  "bus": {
+   "stops": 21,
+   "trips": 3056
   },
   "metro": {
    "name": "Mahatma Gandhi Bus Station (Green Line)",
@@ -3025,6 +3661,10 @@
   },
   "green_pct": 6.5,
   "built_pct": 92.6,
+  "transport_parts": {
+   "metro": 59,
+   "bus": 82
+  },
   "green_parts": {
    "cover": 11,
    "park": 93
@@ -3033,11 +3673,11 @@
    "schools": 93,
    "healthcare": 82,
    "daily": 89,
-   "transport": 59,
+   "transport": 71,
    "green": 52
   },
-  "score": 75,
-  "rank": 34
+  "score": 77,
+  "rank": 31
  },
  {
   "name": "Santosh Nagar",
@@ -3048,6 +3688,10 @@
    "schools": 51,
    "healthcare": 107,
    "daily": 57
+  },
+  "bus": {
+   "stops": 12,
+   "trips": 3440
   },
   "metro": {
    "name": "Musarambagh",
@@ -3063,6 +3707,10 @@
   },
   "green_pct": 16.9,
   "built_pct": 81.8,
+  "transport_parts": {
+   "metro": 51,
+   "bus": 83
+  },
   "green_parts": {
    "cover": 28,
    "park": 99
@@ -3071,11 +3719,11 @@
    "schools": 92,
    "healthcare": 81,
    "daily": 84,
-   "transport": 51,
+   "transport": 67,
    "green": 64
   },
-  "score": 74,
-  "rank": 37
+  "score": 78,
+  "rank": 29
  },
  {
   "name": "Chandrayangutta",
@@ -3086,6 +3734,10 @@
    "schools": 19,
    "healthcare": 33,
    "daily": 18
+  },
+  "bus": {
+   "stops": 12,
+   "trips": 3262
   },
   "metro": {
    "name": "New Market",
@@ -3101,6 +3753,10 @@
   },
   "green_pct": 18.6,
   "built_pct": 79.0,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 82
+  },
   "green_parts": {
    "cover": 30,
    "park": 31
@@ -3109,11 +3765,11 @@
    "schools": 70,
    "healthcare": 61,
    "daily": 61,
-   "transport": 0,
+   "transport": 41,
    "green": 31
   },
-  "score": 45,
-  "rank": 70
+  "score": 53,
+  "rank": 69
  },
  {
   "name": "Malakpet",
@@ -3124,6 +3780,10 @@
    "schools": 33,
    "healthcare": 124,
    "daily": 54
+  },
+  "bus": {
+   "stops": 17,
+   "trips": 3935
   },
   "metro": {
    "name": "New Market",
@@ -3139,6 +3799,10 @@
   },
   "green_pct": 13.0,
   "built_pct": 84.5,
+  "transport_parts": {
+   "metro": 100,
+   "bus": 84
+  },
   "green_parts": {
    "cover": 21,
    "park": 100
@@ -3147,11 +3811,11 @@
    "schools": 82,
    "healthcare": 83,
    "daily": 83,
-   "transport": 100,
+   "transport": 92,
    "green": 61
   },
-  "score": 82,
-  "rank": 19
+  "score": 80,
+  "rank": 22
  },
  {
   "name": "Falaknuma",
@@ -3162,6 +3826,10 @@
    "schools": 28,
    "healthcare": 49,
    "daily": 20
+  },
+  "bus": {
+   "stops": 10,
+   "trips": 1550
   },
   "metro": {
    "name": "Mahatma Gandhi Bus Station (Green Line)",
@@ -3177,6 +3845,10 @@
   },
   "green_pct": 8.9,
   "built_pct": 90.3,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 75
+  },
   "green_parts": {
    "cover": 15,
    "park": 100
@@ -3185,10 +3857,10 @@
    "schools": 78,
    "healthcare": 67,
    "daily": 63,
-   "transport": 0,
+   "transport": 38,
    "green": 58
   },
-  "score": 53,
+  "score": 61,
   "rank": 63
  },
  {
@@ -3200,6 +3872,10 @@
    "schools": 2,
    "healthcare": 12,
    "daily": 3
+  },
+  "bus": {
+   "stops": 4,
+   "trips": 152
   },
   "metro": {
    "name": "Gandhi Bhavan",
@@ -3215,6 +3891,10 @@
   },
   "green_pct": 42.4,
   "built_pct": 34.9,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 51
+  },
   "green_parts": {
    "cover": 70,
    "park": 69
@@ -3223,11 +3903,11 @@
    "schools": 26,
    "healthcare": 44,
    "daily": 29,
-   "transport": 0,
+   "transport": 26,
    "green": 70
   },
-  "score": 34,
-  "rank": 81
+  "score": 39,
+  "rank": 82
  },
  {
   "name": "Bandlaguda Jagir",
@@ -3238,6 +3918,10 @@
    "schools": 11,
    "healthcare": 28,
    "daily": 10
+  },
+  "bus": {
+   "stops": 4,
+   "trips": 126
   },
   "metro": {
    "name": "Jubilee Hills Checkpost",
@@ -3253,6 +3937,10 @@
   },
   "green_pct": 29.9,
   "built_pct": 56.1,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 49
+  },
   "green_parts": {
    "cover": 49,
    "park": 81
@@ -3261,11 +3949,11 @@
    "schools": 58,
    "healthcare": 58,
    "daily": 50,
-   "transport": 0,
+   "transport": 25,
    "green": 65
   },
-  "score": 46,
-  "rank": 69
+  "score": 51,
+  "rank": 73
  },
  {
   "name": "Aramghar",
@@ -3276,6 +3964,10 @@
    "schools": 17,
    "healthcare": 36,
    "daily": 2
+  },
+  "bus": {
+   "stops": 2,
+   "trips": 648
   },
   "metro": {
    "name": "Gandhi Bhavan",
@@ -3291,6 +3983,10 @@
   },
   "green_pct": 33.6,
   "built_pct": 57.1,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 66
+  },
   "green_parts": {
    "cover": 55,
    "park": 84
@@ -3299,11 +3995,11 @@
    "schools": 67,
    "healthcare": 62,
    "daily": 23,
-   "transport": 0,
+   "transport": 33,
    "green": 70
   },
-  "score": 44,
-  "rank": 73
+  "score": 51,
+  "rank": 72
  },
  {
   "name": "Budvel",
@@ -3314,6 +4010,10 @@
    "schools": 3,
    "healthcare": 13,
    "daily": 4
+  },
+  "bus": {
+   "stops": 10,
+   "trips": 637
   },
   "metro": {
    "name": "Gandhi Bhavan",
@@ -3329,6 +4029,10 @@
   },
   "green_pct": 50.2,
   "built_pct": 32.3,
+  "transport_parts": {
+   "metro": 0,
+   "bus": 66
+  },
   "green_parts": {
    "cover": 82,
    "park": 14
@@ -3337,10 +4041,10 @@
    "schools": 32,
    "healthcare": 46,
    "daily": 33,
-   "transport": 0,
+   "transport": 33,
    "green": 48
   },
-  "score": 32,
+  "score": 38,
   "rank": 83
  }
 ]

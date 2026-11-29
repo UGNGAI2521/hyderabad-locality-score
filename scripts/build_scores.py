@@ -4,11 +4,13 @@ Sources (fetched once into .cache/, re-run with --refresh to fetch again):
 - Overture Maps places (schools, healthcare, daily needs), release REL, CDLA Permissive 2.0
 - Overture Maps base/infrastructure, i.e. OpenStreetMap stations (metro, MMTS), ODbL
 - ESA WorldCover 2021 v200, 10 m land cover (green cover), CC BY 4.0
+- TGSRTC bus timetable (GTFS), open data under TGSRTC's terms of use (attribution: "Contains data provided by TGSRTC"),
+  archived copy from the Mobility Database (feed mdb-3361)
 Locality centres and zones come from data/centres.json (scripts/geocode.py, OpenStreetMap Nominatim).
 Needs: pip install pyarrow rasterio numpy
 shortcut: equal 2 km circles, not official boundaries; switch when GHMC publishes the 300-ward map.
 """
-import json, math, os, sys
+import csv, io, json, math, os, sys, urllib.request, zipfile
 import numpy as np
 import pyarrow.compute as pc, pyarrow.dataset as ds, pyarrow.fs as fs, pyarrow.parquet as pq
 import rasterio
@@ -29,6 +31,7 @@ WORLDCOVER = "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map
 SCHOOLS = {"school", "private_school", "public_school", "elementary_school", "middle_school", "high_school", "preschool", "day_care_preschool"}
 HEALTH = {"hospital", "childrens_hospital", "doctors_office", "pediatric_clinic", "primary_care_or_general_clinic", "walk_in_clinic", "dental_clinic"}
 DAILY = {"supermarket", "pharmacy", "bank", "bank_or_credit_union", "atm"}  # plus every *grocery_store
+GTFS = "https://files.mobilitydatabase.org/mdb-3361/latest.zip"  # TGSRTC's own feed is behind a sign-up form
 GREEN = (10, 20, 30, 90)  # WorldCover tree cover, shrubland, grassland, wetland
 
 
@@ -65,6 +68,21 @@ def worldcover(refresh):
         return src.read(1), src.transform
 
 
+def buses(refresh):
+    """Bus stops inside the box, each with the set of TGSRTC trips that call there."""
+    path = f"{CACHE}/tgsrtc-gtfs.zip"
+    if refresh or not os.path.exists(path):
+        urllib.request.urlretrieve(GTFS, path)
+    z = zipfile.ZipFile(path)
+    rows = lambda f: csv.DictReader(io.TextIOWrapper(z.open(f), encoding="utf-8-sig"))
+    stops = {r["stop_id"]: (float(r["stop_lat"]), float(r["stop_lon"]), set()) for r in rows("stops.txt")
+             if S <= float(r["stop_lat"]) <= N and W <= float(r["stop_lon"]) <= E}
+    for r in rows("stop_times.txt"):
+        if r["stop_id"] in stops: stops[r["stop_id"]][2].add(r["trip_id"])
+    assert {r["service_id"] for r in rows("calendar.txt")} == {"MTWTFSS"}, "the feed now has more than one service day pattern: count trips per day properly"
+    return list(stops.values())
+
+
 def score(out):
     """Add each locality's measure scores (0-100), its default score (equal weights) and rank.
     Counts use a log scale against the best locality, so one huge count doesn't flatten the rest; metro scores 100
@@ -72,10 +90,13 @@ def score(out):
     half_up = lambda x: math.floor(x + 0.5)  # the page rounds with Math.round
     clip = lambda x: min(1.0, max(0.0, x))
     mx = {k: max(o["counts"][k] for o in out) for k in ("schools", "healthcare", "daily")}
+    bus_max = max(o["bus"]["trips"] for o in out)
     green_max = max(o["green_pct"] for o in out)
     for o in out:
         p = {k: half_up(100 * clip(math.log1p(o["counts"][k]) / math.log1p(mx[k]) if mx[k] else 0)) for k in mx}
-        p["transport"] = half_up(100 * clip((5 - o["metro"]["km"]) / 4.5))
+        # public transport: half metro (100 within 500 m, 0 from 5 km), half buses (daily trips within 1 km, log scale like counts)
+        o["transport_parts"] = {"metro": half_up(100 * clip((5 - o["metro"]["km"]) / 4.5)), "bus": half_up(100 * math.log1p(o["bus"]["trips"]) / math.log1p(bus_max))}
+        p["transport"] = half_up(sum(o["transport_parts"].values()) / 2)
         # green space: half green cover (against the greenest), half the nearest park (100 within 250 m, 0 from 2 km)
         o["green_parts"] = {"cover": half_up(100 * clip(o["green_pct"] / green_max)), "park": half_up(100 * clip((2 - o["park"]["km"]) / 1.75))}
         p["green"] = half_up(sum(o["green_parts"].values()) / 2)
@@ -96,6 +117,8 @@ def main(refresh=False):
     # public parks (OpenStreetMap leisure=park, via Overture land use); geometry kept so distance is to the park's edge
     parks = [(wkb.loads(r["geometry"]), (r["names"] or {}).get("primary") or "") for r in overture("base", "land_use", ["names", "class", "geometry", "bbox"], refresh) if r["class"] == "park"]
     assert len(parks) > 300, len(parks)
+    bus_stops = buses(refresh)
+    assert len(bus_stops) > 3000, len(bus_stops)  # about 3,600 in the 1 Feb 2026 feed; far fewer means a broken download
 
     def nearest_park(c):  # straight-line distance to the nearest park's edge, 0 if the centre is inside one
         p = Point(c["lon"], c["lat"])
@@ -114,6 +137,10 @@ def main(refresh=False):
     rail = [(r["names"]["primary"], *where(r["bbox"])) for r in infra if r["class"] == "railway_station" and r["names"]["primary"] not in {m[0] for m in metro}
             and "(u/c)" not in r["names"]["primary"] and r["names"]["primary"] != "Durgam Cheruvu"]
     assert len(metro) >= 20 and len(rail) >= 5, (len(metro), len(rail))
+
+    def bus_near(c):  # stops within 1 km and the distinct daily trips that call at any of them
+        near = [t for la, lo, t in bus_stops if km(c["lat"], c["lon"], la, lo) <= R_NEAR]
+        return {"stops": len(near), "trips": len(set().union(*near))}
 
     px_deg, inv = tr.a, ~tr
     out = []
@@ -136,7 +163,7 @@ def main(refresh=False):
         out.append({**c,
                     "counts": {"schools": count(SCHOOLS.__contains__), "healthcare": sum(1 for p in wide if cat(p) in HEALTH),
                                "daily": count(lambda t: t in DAILY or t.endswith("grocery_store"))},
-                    "metro": nearest(metro), "rail": nearest(rail), "park": nearest_park(c),
+                    "bus": bus_near(c), "metro": nearest(metro), "rail": nearest(rail), "park": nearest_park(c),
                     "green_pct": round(100 * np.isin(px, GREEN).mean(), 1), "built_pct": round(100 * (px == 50).mean(), 1)})
         print(f"{c['name']:20} {out[-1]['counts']} metro {out[-1]['metro']} green {out[-1]['green_pct']}%")
 

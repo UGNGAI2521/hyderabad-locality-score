@@ -26,6 +26,8 @@ Distance to work (22 Nov): "Where do you work or study?" in the weights section 
 
 Sharing (29 Nov): WhatsApp and social preview tags on the main page and every locality page (image: `media/hero-poster.jpg`, or the locality photo). Shared links carry weights and workplace: `#loc=Kondapur&w=80.20.20.20.20.20&work=HITEC%20City` (or `work=lat,lon` for a pin); a receiver sees the same ranking without their own saved choice being overwritten. "Pin my workplace on the map" lets a visitor tap any point (or a locality pin) as their workplace.
 
+Buses (29 Nov): Public transport (was "Metro access") is now half metro distance, half buses: distinct TGSRTC trips a day stopping within 1 km, log scale like counts. Source: TGSRTC's official GTFS (timetable of 1 Feb 2026, 3,601 stops in our box, 44,892 daily trips). TGSRTC's terms allow commercial and non-commercial use with the credit "Contains data provided by TGSRTC"; their own download is behind a Google Form, so `build_scores.py` uses the Mobility Database's archived copy (feed mdb-3361). The "timetable of 1 Feb 2026" date in SOURCES is not updated by the monthly refresh: check the feed date when it changes.
+
 Next, in order: analytics and a custom domain (need the owner's accounts), move scoring into `build_scores.py`, one static page per locality, then new measures (bus stops, parks).
 
 ## The idea
@@ -67,12 +69,13 @@ The Supabase project is `neqonqsxpejbzcumuylp`, region Seoul, free plan. The sch
 | --- | --- | --- |
 | Schools, healthcare, daily needs | Overture Maps places, release `2026-11-18.0`, confidence ≥ 0.5 | CDLA Permissive 2.0 |
 | Metro and MMTS stations | OpenStreetMap via Overture base layer; "(u/c)" stations excluded | ODbL |
+| Buses | TGSRTC GTFS (timetable of 1 Feb 2026) via Mobility Database copy mdb-3361 | TGSRTC open-data terms, credit "Contains data provided by TGSRTC" |
 | Green cover | ESA WorldCover 2021 v200, 10 m (trees, shrub, grass, wetland) | CC BY 4.0 |
 | Centres | OpenStreetMap Nominatim, hand-checked | ODbL |
 | Base map | OpenStreetMap via Overture (transportation and water) | ODbL |
 | Photos | Wikimedia Commons, credited in the footer and in `data/photos.json` | various CC |
 
-Scoring: counts use a log scale against the best locality; metro gets 100 within 500 m and 0 beyond 5 km; green cover is scaled against the greenest locality; the total is the average of the five. Scores are relative, so adding localities changes everyone's numbers.
+Scoring: counts use a log scale against the best locality; public transport is half metro (100 within 500 m, 0 beyond 5 km) and half TGSRTC bus trips a day within 1 km (log scale); green cover is scaled against the greenest locality; the total is the average of the five. Scores are relative, so adding localities changes everyone's numbers.
 
 Rebuild (needs `pip install pyarrow rasterio numpy shapely`):
 ```bash

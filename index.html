@@ -6,11 +6,11 @@
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Hyderabad Locality Score</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Choose where to live or work in Hyderabad: 88 localities compared on schools, healthcare, metro access, green space and daily needs, scored from open data.">
+<meta name="description" content="Choose where to live or work in Hyderabad: 88 localities compared on schools, healthcare, public transport, green space and daily needs, scored from open data.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Locality Score">
 <meta property="og:title" content="Hyderabad Locality Score: compare 88 localities">
-<meta property="og:description" content="Schools, healthcare, daily needs, metro access and green space for 88 Hyderabad localities, from open data with every source cited. Set your own weights and your distance to work.">
+<meta property="og:description" content="Schools, healthcare, daily needs, public transport and green space for 88 Hyderabad localities, from open data with every source cited. Set your own weights and your distance to work.">
 <meta property="og:url" content="https://ugngai2521.github.io/hyderabad-locality-score/">
 <meta property="og:image" content="https://ugngai2521.github.io/hyderabad-locality-score/media/hero-poster.jpg">
 <meta property="og:image:width" content="1280"><meta property="og:image:height" content="720">
@@ -492,7 +492,7 @@ footer li { min-width: 0; overflow-wrap: anywhere; }
       <span class="pillbadge co"><i></i>Built for renters, buyers and residents in Hyderabad</span>
       <h1>Know every Hyderabad locality <em>before you move.</em></h1>
       <p class="lede lo">Flats, houses, villas, plots and workspaces to rent or buy, with a score for every locality built from open map data.</p>
-      <p class="lede co">Stop relying on broker pitches. Compare <span class="loc-n">88</span> localities on schools, healthcare, daily needs, metro access and green space. Every number comes from open data with its source and date, and you choose what matters.</p>
+      <p class="lede co">Stop relying on broker pitches. Compare <span class="loc-n">88</span> localities on schools, healthcare, daily needs, public transport and green space. Every number comes from open data with its source and date, and you choose what matters.</p>
       <div class="cta-row co"><a class="btn primary big" href="#localities">Explore locality scores <span aria-hidden="true">→</span></a><a class="btn big" href="#weights">Set your own weights</a></div>
       <form class="console lo" id="console">
         <div class="tabs" role="tablist" aria-label="What are you looking for">
@@ -628,18 +628,18 @@ footer li { min-width: 0; overflow-wrap: anywhere; }
       <ul>
         <li><b>Area:</b> circles around each locality's centre point: 1 km (roughly a 12 to 15 minute walk) for schools and daily needs, and 2 km for clinics and green cover, which people travel a little further for. These are not official ward boundaries. The new 300-ward map has no published boundaries yet, so every locality gets the same size circles. We will switch once official boundaries are out.</li>
         <li><b>Schools, healthcare, daily needs:</b> places from Overture Maps (release of 18 Nov 2026) inside the circle. Daily needs means groceries, supermarkets, pharmacies, banks and ATMs. Places marked closed, or listed with confidence below 0.5, are left out. Counts show how many places are mapped in open data, not how good they are. Outer areas are mapped less fully, so their counts can run low.</li>
-        <li><b>Metro access:</b> straight-line distance to the nearest operating metro station. Stations still under construction are left out. Bus stops are not counted yet: OpenStreetMap maps only about 650 for the whole city, so many well-served areas would wrongly show none. We will add buses once the licence of TSRTC's official route data is confirmed.</li>
+        <li><b>Public transport:</b> two parts. Metro is the straight-line distance to the nearest operating metro station; stations still under construction are left out. Buses is the number of different TGSRTC bus trips a day that stop within 1 km, from TGSRTC's official timetable (GTFS, the standard format for transit timetables). It counts scheduled trips, not how full or punctual they are.</li>
         <li><b>Green space:</b> two parts. Green cover is the share of land within 2 km under trees, shrubs, grass or wetland, from ESA WorldCover 2021 satellite land cover at 10 m. The nearest park is the straight-line distance to the edge of the closest public park mapped in OpenStreetMap.</li>
       </ul>
       <h3>From numbers to 0 to 100</h3>
       <ul>
         <li><b>Counts</b> use a log scale against the locality with the most, so one very large count doesn't flatten the rest. The best locality gets 100.</li>
-        <li><b>Metro access</b> gets 100 within 500 m of a station, falling in a straight line to 0 at 5 km or more.</li>
+        <li><b>Public transport</b> is the average of its two parts: metro gets 100 within 500 m of a station, falling in a straight line to 0 at 5 km or more; buses use the same log scale as counts, against the locality with the most daily trips.</li>
         <li><b>Green space</b> is the average of its two parts: green cover scaled against the greenest locality (which gets 100), and the nearest park, which gets 100 within 250 m, falling in a straight line to 0 at 2 km or more.</li>
         <li><b>Distance to work</b> appears only if you choose where you work or study, as a locality or a pin you drop on the map: 100 within 2 km, falling in a straight line to 0 at 20 km. It is straight-line distance, not travel time, and it changes only your own ranking, never the published scores.</li>
         <li><b>The score</b> is the average of the five. By default every measure weighs the same. Choosing a quick preset counts that measure three times, and the sliders under "Customise what matters most" let you choose any mix. The default weights are <b>provisional, awaiting the owner's approval</b>.</li>
       </ul>
-      <p>Scores are relative: each locality is compared with the others on this site, so adding a locality can change everyone's numbers. Metro distance moves the ranking a lot. Localities far from an operating station, such as Kokapet and Financial District, score low mainly for that reason. Planned lines aren't counted because Metro Phase 2 isn't approved yet.</p>
+      <p>Scores are relative: each locality is compared with the others on this site, so adding a locality can change everyone's numbers. Metro distance still moves the ranking a lot. Localities far from an operating station, such as Kokapet and Financial District, lose half their public transport score for that reason, even with good bus service. Planned lines aren't counted because Metro Phase 2 isn't approved yet.</p>
     </div>
   </section>
 
@@ -754,10 +754,10 @@ const FACTORS = {
   schools: { label: "Schools", value: d => d.counts.schools, show: v => v },
   healthcare: { label: "Healthcare", value: d => d.counts.healthcare, show: v => v },
   daily: { label: "Daily needs", value: d => d.counts.daily, show: v => v },
-  transport: { label: "Metro access", value: d => d.metro.km, show: v => v.toFixed(1) + " km", score: v => (5 - v) / 4.5 },
+  transport: { label: "Public transport", value: d => d, show: d => `metro ${d.metro.km.toFixed(1)} km · ${d.bus.trips.toLocaleString("en-IN")} bus trips a day` },
   green: { label: "Green space", value: d => d, show: d => `${Math.round(d.green_pct)}% green · park ${d.park.km.toFixed(1)} km` },
 };
-const SOURCES = 'Places: <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a> release of 18 Nov 2026 (CDLA Permissive 2.0), retrieved 21 Nov 2026. Stations: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL), as carried in the same Overture release of 18 Nov 2026, retrieved 21 Nov 2026. Green cover: <a href="https://esa-worldcover.org" target="_blank" rel="noopener">ESA WorldCover 2021</a>, 10 m satellite land cover (CC BY 4.0), retrieved 21 Nov 2026. Parks: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL), via the Overture land-use release of 18 Nov 2026, retrieved 22 Nov 2026.';
+const SOURCES = 'Places: <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a> release of 18 Nov 2026 (CDLA Permissive 2.0), retrieved 21 Nov 2026. Stations: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL), as carried in the same Overture release of 18 Nov 2026, retrieved 21 Nov 2026. Green cover: <a href="https://esa-worldcover.org" target="_blank" rel="noopener">ESA WorldCover 2021</a>, 10 m satellite land cover (CC BY 4.0), retrieved 21 Nov 2026. Parks: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL), via the Overture land-use release of 18 Nov 2026, retrieved 22 Nov 2026. Buses: contains data provided by TGSRTC, from its <a href="https://tgsrtc.telangana.gov.in/open-data" target="_blank" rel="noopener">open-data timetable</a> of 1 Feb 2026 (used under the TGSRTC terms of use), via the <a href="https://mobilitydatabase.org/feeds/gtfs/mdb-3361" target="_blank" rel="noopener">Mobility Database</a> copy, retrieved 29 Nov 2026.';
 // why each measure isn't scored yet, from the source register (21 Nov 2026)
 const NO_DATA = [
   ["Water", "No locality-level supply data is published. Groundwater depth would only be a proxy."],
@@ -1055,9 +1055,9 @@ function scorePanel(L) {
       <h3>${esc(L.name)} early score</h3><span class="price num" style="color:var(--lake)">${L.score}<small> / 100</small></span></div>
     ${radar(L)}
     <div class="bars">${Object.entries(FACTORS).map(([k, f]) => `<div class="barrow"><span>${f.label}</span><span class="track"><i style="width:${L.parts[k]}%"></i></span><span class="num">${f.show(L.vals[k])}</span></div>`).join("")}</div>
-    <p class="fine">Around the locality centre (<span class="mono">${L.lat.toFixed(4)}° N, ${L.lon.toFixed(4)}° E</span>): ${L.counts.schools} schools and preschools within 1 km; ${L.counts.healthcare} hospitals and clinics within 2 km; ${L.counts.daily} groceries, pharmacies, banks and ATMs within 1 km. Nearest metro: ${esc(L.metro.name)}, ${L.metro.km} km. Nearest MMTS station: ${esc(L.rail.name)}, ${L.rail.km} km. Green cover is the share of land under trees, shrubs, grass or wetland; ${Math.round(L.built_pct)}% is built up. Nearest mapped park: ${esc(L.park.name || "an unnamed park")}, ${L.park.km.toFixed(1)} km. Rank ${L.rank} of ${Object.keys(locs).length}${WORK ? `, counting distance to ${esc(WORK.name)}: ${L.commute.km.toFixed(1)} km in a straight line, not travel time` : ""}.</p>
+    <p class="fine">Around the locality centre (<span class="mono">${L.lat.toFixed(4)}° N, ${L.lon.toFixed(4)}° E</span>): ${L.counts.schools} schools and preschools within 1 km; ${L.counts.healthcare} hospitals and clinics within 2 km; ${L.counts.daily} groceries, pharmacies, banks and ATMs within 1 km. Nearest metro: ${esc(L.metro.name)}, ${L.metro.km} km. ${L.bus.stops} TGSRTC bus stops within 1 km, served by ${L.bus.trips.toLocaleString("en-IN")} bus trips a day. Nearest MMTS station: ${esc(L.rail.name)}, ${L.rail.km} km. Green cover is the share of land under trees, shrubs, grass or wetland; ${Math.round(L.built_pct)}% is built up. Nearest mapped park: ${esc(L.park.name || "an unnamed park")}, ${L.park.km.toFixed(1)} km. Rank ${L.rank} of ${Object.keys(locs).length}${WORK ? `, counting distance to ${esc(WORK.name)}: ${L.commute.km.toFixed(1)} km in a straight line, not travel time` : ""}.</p>
     <p class="fine">This is an early score from ${PARTIAL}. It uses circles around a centre point we picked (1 km for schools and daily needs, 2 km for clinics and green cover), not an official ward boundary: official boundaries for the new 300 wards aren't published yet. Counts show how many schools and clinics are mapped in open data, not how good they are, and outer areas are mapped less fully.</p>
-    ${L.parts.transport < 30 ? `<p class="fine"><b>Read with care:</b> this score is held down mainly by the distance to the nearest operating metro station (${L.metro.km.toFixed(1)} km). Metro Phase 2 isn't approved yet, and future infrastructure is not yet scored.</p>` : ""}
+    ${L.transport_parts.metro < 30 ? `<p class="fine"><b>Read with care:</b> half of the public transport score is metro, and the nearest operating station is ${L.metro.km.toFixed(1)} km away. Metro Phase 2 isn't approved yet, and future infrastructure is not yet scored.</p>` : ""}
     <p class="fine">${SOURCES} Places listed with low confidence are left out. <a href="#method" data-close>How the score works</a>.</p>
     <details class="nd"><summary>${NO_DATA.length} of ${NO_DATA.length + Object.keys(FACTORS).length} measures: not enough data yet</summary>
       <ul>${NO_DATA.map(([n, why]) => `<li><b>${n}</b> ${why}</li>`).join("")}</ul></details></div>`;
@@ -1438,7 +1438,7 @@ async function loadLive() {
 
 /* ---------- how it works ---------- */
 const HOW = {
-  choose: [["Pick what matters", "Choose the measures you care about most: schools, healthcare, metro access, green space or daily needs."], ["Compare localities", "The ranking updates straight away, and the map shows every locality with its score."], ["Check the details", "Open a locality for its numbers: schools and shops within 1 km, clinics within 2 km, the nearest metro, how green it is, and where each figure comes from."]],
+  choose: [["Pick what matters", "Choose the measures you care about most: schools, healthcare, public transport, green space or daily needs."], ["Compare localities", "The ranking updates straight away, and the map shows every locality with its score."], ["Check the details", "Open a locality for its numbers: schools and shops within 1 km, clinics within 2 km, the nearest metro, how green it is, and where each figure comes from."]],
   seek: [["Search", "Pick buy or rent and the kind of property, then filter by budget, rate per sq ft, bedrooms, locality and locality score."], ["Compare localities", "Check each locality's score and what's nearby before you shortlist."], ["Contact the owner", "Message owners directly and arrange a visit. No broker in between."]],
   own: [["Describe your property", "Type, locality, size and price. It takes a few minutes."], ["Add photos", "Clear photos of every room get far more enquiries."], ["Hear from people", "Enquiries come straight to you from people looking in your locality."]],
 };

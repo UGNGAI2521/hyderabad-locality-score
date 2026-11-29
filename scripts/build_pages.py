@@ -12,7 +12,7 @@ SOURCES = re.search(r"const SOURCES = '(.*?)';", page).group(1)
 NO_DATA = re.findall(r'\["([^"]+)", "([^"]+)"\]', page[page.index("const NO_DATA = ["):page.index("];", page.index("const NO_DATA = ["))])
 DATA_DATE = re.search(r"Data last updated (\d{1,2} \w+ \d{4})", page).group(1)
 assert len(NO_DATA) == 16 and "Overture" in SOURCES
-LABELS = {"schools": "Schools", "healthcare": "Healthcare", "daily": "Daily needs", "transport": "Metro access", "green": "Green space"}
+LABELS = {"schools": "Schools", "healthcare": "Healthcare", "daily": "Daily needs", "transport": "Public transport", "green": "Green space"}
 esc = html.escape
 slug = lambda n: re.sub(r"[^a-z0-9]+", "-", n.lower())
 pct = lambda x: math.floor(x + 0.5)  # round halves up, as the main page does
@@ -79,14 +79,14 @@ def locality_page(L, all_locs, photos):
     rows = [("schools", f'{c["schools"]} schools and preschools', "within 1 km"),
             ("healthcare", f'{c["healthcare"]} hospitals and clinics', "within 2 km"),
             ("daily", f'{c["daily"]} groceries, pharmacies, banks and ATMs', "within 1 km"),
-            ("transport", f'Nearest operating metro: {esc(L["metro"]["name"])}, {L["metro"]["km"]:.1f} km. Nearest MMTS station: {esc(L["rail"]["name"])}, {L["rail"]["km"]:.1f} km', "straight-line distance"),
+            ("transport", f'Nearest operating metro: {esc(L["metro"]["name"])}, {L["metro"]["km"]:.1f} km ({L["transport_parts"]["metro"]}/100); {L["bus"]["stops"]} TGSRTC bus stops within 1 km with {L["bus"]["trips"]:,} bus trips a day ({L["transport_parts"]["bus"]}/100). Nearest MMTS station: {esc(L["rail"]["name"])}, {L["rail"]["km"]:.1f} km', "metro by straight-line distance; buses within 1 km"),
             ("green", f'{pct(L["green_pct"])}% of land under trees, shrubs, grass or wetland ({L["green_parts"]["cover"]}/100); nearest mapped park: {esc(L["park"]["name"] or "an unnamed park")}, {L["park"]["km"]:.1f} km ({L["green_parts"]["park"]}/100)', "green cover within 2 km; park by distance")]
     ph = photos.get("loc-" + s)
     figure = (f'<figure><img src="../../media/loc-{s}.jpg" alt="{esc(ph.get("caption") or n)}" width="1280" height="800">'
               f'<figcaption>{esc(ph.get("caption") or "")}. Photo: {esc(ph.get("author") or "Unknown")}, <a href="{esc(ph["page"])}" rel="noopener">{esc(ph["license"])}</a>, via Wikimedia Commons.</figcaption></figure>') if ph and ph.get("local") else ""
     total = len(all_locs)
     desc = (f'{n} ({L["zone"]} zone, Hyderabad): early score {L["score"]}/100, rank {L["rank"]} of {total}. {c["schools"]} schools within 1 km, '
-            f'{c["healthcare"]} clinics within 2 km, nearest metro {L["metro"]["km"]:.1f} km, {pct(L["green_pct"])}% green cover, nearest park {L["park"]["km"]:.1f} km. Open data, every source cited.')
+            f'{c["healthcare"]} clinics within 2 km, nearest metro {L["metro"]["km"]:.1f} km, {L["bus"]["trips"]:,} bus trips a day within 1 km, {pct(L["green_pct"])}% green cover, nearest park {L["park"]["km"]:.1f} km. Open data, every source cited.')
     body = f"""
 <nav class="crumbs"><a href="../../">Home</a> › <a href="../">All localities</a> › {esc(n)}</nav>
 <div class="hero"><div>
@@ -125,7 +125,7 @@ def index_page(all_locs):
 <h1>All {len(all_locs)} Hyderabad localities</h1>
 <p class="lede">Every locality we score, ranked within its zone by early score (5 of 21 measures, equal weights). Open one for its numbers and sources, or <a href="../#localities">compare them on the map</a>.</p>
 {"".join(f'<section class="zone"><h2>{z} zone</h2><ol>' + "".join(f'<li><a href="{slug(o["name"])}/">{esc(o["name"])}</a> <b>{o["score"]}</b></li>' for o in ls) + "</ol></section>" for z, ls in zones.items())}"""
-    return shell(f"All {len(all_locs)} Hyderabad localities | Locality Score", f"Early scores for {len(all_locs)} Hyderabad localities from open data: schools, healthcare, daily needs, metro access and green cover, every source cited.",
+    return shell(f"All {len(all_locs)} Hyderabad localities | Locality Score", f"Early scores for {len(all_locs)} Hyderabad localities from open data: schools, healthcare, daily needs, public transport and green cover, every source cited.",
                  f"{SITE}locality/", body, 1)
 
 
